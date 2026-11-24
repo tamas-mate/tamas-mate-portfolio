@@ -1,34 +1,20 @@
-import { useMobileMenu } from "@/context/menu/mobile-menu-context";
+import type { ComponentProps } from "react";
 
 import { cl } from "@/utils/utils";
 
-import type { SwitcherProps } from "@/types";
+type HamburgerButtonProps = Omit<ComponentProps<"button">, "type" | "children"> & {
+	/** Draws the X (close) shape instead of three lines. */
+	isOpen: boolean;
+};
 
-const HamburgerButton = ({ extraClasses }: SwitcherProps) => {
-	const { isMenuOpen, openMenu, closeMenu, setTriggerRef } = useMobileMenu();
-
-	const setRef = (el: HTMLButtonElement | null) => setTriggerRef(el);
-
-	const handleClick = () => {
-		if (isMenuOpen) closeMenu();
-		else openMenu();
-	};
+const HamburgerButton = ({ isOpen, className, ...buttonProps }: HamburgerButtonProps) => {
+	const lineClassName = cl("dark:bg-accent", isOpen ? "bg-accent" : "bg-blue-300");
 
 	return (
-		<button
-			ref={setRef}
-			id="menu-btn"
-			className={cl(
-				"3xl:hidden hamburger block",
-				extraClasses,
-				isMenuOpen && "open focus:outline-2 focus:outline-offset-2 focus:outline-white focus:outline-solid",
-			)}
-			onClick={handleClick}
-			aria-label="Hamburger button"
-		>
-			<span className={cl("hamburger-top dark:bg-accent", isMenuOpen ? "bg-accent" : "bg-blue-300")}></span>
-			<span className={cl("hamburger-middle dark:bg-accent", isMenuOpen ? "bg-accent" : "bg-blue-300")}></span>
-			<span className={cl("hamburger-bottom dark:bg-accent", isMenuOpen ? "bg-accent" : "bg-blue-300")}></span>
+		<button type="button" className={cl("3xl:hidden hamburger block", isOpen && "open", className)} {...buttonProps}>
+			<span className={cl("hamburger-top", lineClassName)} />
+			<span className={cl("hamburger-middle", lineClassName)} />
+			<span className={cl("hamburger-bottom", lineClassName)} />
 		</button>
 	);
 };

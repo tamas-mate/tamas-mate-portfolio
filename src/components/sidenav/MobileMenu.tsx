@@ -1,77 +1,77 @@
-import { useEffect, useEffectEvent, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import ScrollSpy from "react-scrollspy-navigation";
 
 import HamburgerButton from "./HamburgerButton";
 
 import { useMobileMenu } from "@/context/menu/mobile-menu-context";
-
-import { cl, setupFocusTrap } from "@/utils/utils";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { scrollToSection } from "@/utils/scrollToSection";
 
 import type { SideNavProps } from "@/types";
 
+// Tailwind's 3xl breakpoint (110rem). From there on, SideNav replaces this menu.
+const DESKTOP_QUERY = "(min-width: 110rem)";
+
 const MobileMenu = ({ navItems }: SideNavProps) => {
-	const navRef = useRef<HTMLElement | null>(null);
+	const dialogRef = useRef<HTMLDialogElement | null>(null);
 	const { t } = useTranslation();
 	const { isMenuOpen, closeMenu } = useMobileMenu();
+	const isDesktop = useMediaQuery(DESKTOP_QUERY);
+	const showDialog = isMenuOpen && !isDesktop;
 
-	const onSetupFocusTrap = useEffectEvent((node: HTMLElement) =>
-		setupFocusTrap(node, 'a, button, [tabindex]:not([tabindex="-1"])', closeMenu),
-	);
-
+	// React state decides whether the menu is open; this Effect syncs the native dialog with it.
+	// showModal(): page behind becomes inert, focus moves in, Escape closes.
+	// close(): focus goes back to the element that was focused before showModal() (the header button).
 	useEffect(() => {
-		if (!isMenuOpen) return;
+		const dialog = dialogRef.current;
 
-		const menuNode = navRef.current;
-		if (!menuNode) return;
+		if (!dialog) return;
 
-		const handleKeyDown = onSetupFocusTrap(menuNode);
+		if (showDialog && !dialog.open) dialog.showModal();
+		if (!showDialog && dialog.open) dialog.close();
+	}, [showDialog]);
 
-		menuNode.addEventListener("keydown", handleKeyDown);
-
-		return () => menuNode.removeEventListener("keydown", handleKeyDown);
-	}, [isMenuOpen]);
+	// Runs before ScrollSpy calls scrollToSection, so the dialog's focus restoration
+	// happens first and the move to the target section wins.
+	const handleLinkClick = () => dialogRef.current?.close();
 
 	return (
-		<>
-			<div
-				className={cl(
-					"bg-primary fixed inset-0 z-40 backdrop-blur-sm",
-					isMenuOpen ? "block opacity-30 dark:opacity-50" : "hidden",
-				)}
-				aria-hidden="true"
-				onClick={closeMenu}
-			/>
-			<nav
-				ref={navRef}
-				role="dialog"
-				aria-modal="true"
-				aria-label="Mobile navigation"
-				className={cl(
-					"bg-secondary md:max-3xl:w-1/3 3xl:hidden position fixed top-0 left-0 z-50 h-screen w-full",
-					isMenuOpen ? "block" : "hidden",
-				)}
-			>
-				<div className="relative flex h-full pt-5.5 pl-8">
-					<ScrollSpy activeClass="text-accent-strong">
-						<ul className="flex flex-col items-start gap-y-4">
-							{navItems.map((item) => (
-								<li key={item.href} className="pl-0.5">
-									<a
-										href={item.href}
-										className="hover:text-accent-strong uppercase hover:underline hover:underline-offset-4"
-										onClick={closeMenu}
-									>
-										{t(item.label)}
-									</a>
-								</li>
-							))}
-						</ul>
-					</ScrollSpy>
-					<HamburgerButton extraClasses="absolute top-6 right-8" />
-				</div>
+		<dialog
+			ref={dialogRef}
+			id="mobile-menu"
+			aria-label={t("a11y.menu")}
+			onClose={closeMenu}
+			onClick={(event) => {
+				// A click on the ::backdrop is reported on the <dialog> itself.
+				if (event.target === event.currentTarget) closeMenu();
+			}}
+			className="bg-secondary text-text-primary m-0 h-dvh max-h-none w-full max-w-none border-none p-0 backdrop:bg-[#f3f5f7]/30 backdrop:backdrop-blur-sm md:w-1/3 dark:backdrop:bg-[#121212]/50"
+		>
+			<nav aria-label={t("a11y.section_navigation")} className="relative flex h-full pt-5.5 pl-8">
+				<ScrollSpy activeClass="text-accent-strong" onClickEach={scrollToSection}>
+					<ul className="flex flex-col items-start gap-y-4">
+						{navItems.map((item) => (
+							<li key={item.href} className="pl-0.5">
+								<a
+									href={item.href}
+									className="hover:text-accent-strong uppercase hover:underline hover:underline-offset-4"
+									onClick={handleLinkClick}
+								>
+									{t(item.label)}
+								</a>
+							</li>
+						))}
+					</ul>
+				</ScrollSpy>
+				<HamburgerButton
+					isOpen
+					aria-label={t("a11y.close_navigation")}
+					onClick={closeMenu}
+					className="absolute top-6 right-8"
+				/>
 			</nav>
-		</>
+		</dialog>
 	);
 };
 

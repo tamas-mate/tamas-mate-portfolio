@@ -30,6 +30,14 @@
 		--toastify-color-success: var(--color-accent);
 	}
 
+	html {
+		scrollbar-gutter: stable;
+	}
+
+	html:has(dialog:modal) {
+		overflow: hidden;
+	}
+
 	/* One visible focus indicator for every keyboard-focused control. */
 	:focus-visible {
 		outline: 2px solid var(--color-accent-strong);
@@ -57,21 +65,18 @@
 		cursor: pointer;
 		width: 18px;
 		height: 18px;
-		transition: all 0.25s;
 		position: relative;
 	}
 
 	.hamburger-top,
 	.hamburger-middle,
 	.hamburger-bottom {
-		content: "";
 		position: absolute;
 		width: 18px;
 		height: 2px;
 		top: 0;
 		left: 0;
-		transform: rotate(0);
-		transition: all 0.5s;
+		transition: transform 0.5s;
 	}
 
 	.hamburger-middle {
@@ -82,23 +87,15 @@
 		transform: translateY(14px);
 	}
 
-	.open {
-		transform: rotate(90deg);
-		transform: translateY(0px);
-		position: fixed;
-		top: 50px;
-		right: 25px;
-	}
-
-	.open .hamburger-top {
+	.hamburger.open .hamburger-top {
 		transform: rotate(45deg) translateY(6px) translateX(6px);
 	}
 
-	.open .hamburger-middle {
+	.hamburger.open .hamburger-middle {
 		display: none;
 	}
 
-	.open .hamburger-bottom {
+	.hamburger.open .hamburger-bottom {
 		transform: rotate(-45deg) translateY(6px) translateX(-6px);
 	}
 

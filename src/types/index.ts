@@ -17,8 +17,6 @@ export type MobileMenuContextType = {
 	isMenuOpen: boolean;
 	openMenu: () => void;
 	closeMenu: () => void;
-	triggerRef: Ref<HTMLButtonElement>;
-	setTriggerRef: (el: HTMLButtonElement | null) => void;
 };
 
 export type ModalContextType = {
@@ -36,10 +34,6 @@ export type SwiperContextType = {
 
 export type ScrollButtonProps = {
 	onClick: () => void;
-};
-
-export type SwitcherProps = {
-	extraClasses?: string;
 };
 
 export type ChildrenProvider = {
