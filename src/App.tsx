@@ -1,5 +1,3 @@
-import { useTranslation } from "react-i18next";
-
 import ScrollButton from "./components/ScrollButton";
 import Footer from "./components/ui/Footer";
 import Header from "./components/ui/Header";
@@ -10,7 +8,6 @@ import { usePortfolioContent } from "./hooks/usePortfolioContent";
 
 const App = () => {
 	const { showInitialLoader, content } = usePortfolioContent();
-	const { t } = useTranslation();
 
 	const handleScrollToTop = () => {
 		// No behavior option: <html>'s CSS decides (smooth, or instant with reduced motion).
@@ -24,7 +21,6 @@ const App = () => {
 	return (
 		<>
 			<div className="flex w-full flex-col items-center gap-y-15">
-				<title>{t("page_title")}</title>
 				<Header {...content.header} />
 				<Main {...content.main} />
 				<ScrollButton onClick={handleScrollToTop} />
