@@ -1,21 +1,17 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 export const useMediaQuery = (query: string) => {
-	const [matches, setMatches] = useState(() => {
-		if (typeof window === "undefined") return false;
-		return window.matchMedia(query).matches;
-	});
-
-	useEffect(() => {
-		if (typeof window === "undefined") return;
-
+	// React Compiler memoizes this per `query`, so React resubscribes only when the query changes.
+	const subscribe = (onChange: () => void) => {
 		const mediaQueryList = window.matchMedia(query);
-		const onChange = (event: MediaQueryListEvent) => setMatches(event.matches);
 
 		mediaQueryList.addEventListener("change", onChange);
 
 		return () => mediaQueryList.removeEventListener("change", onChange);
-	}, [query]);
+	};
 
-	return matches;
+	const getSnapshot = () => window.matchMedia(query).matches;
+
+	// The snapshot is read during render, so a new query is correct immediately, not after its next change event.
+	return useSyncExternalStore(subscribe, getSnapshot);
 };

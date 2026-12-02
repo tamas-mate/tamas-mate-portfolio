@@ -153,7 +153,11 @@
 		"close_navigation": "Close navigation menu",
 		"section_navigation": "Section navigation",
 		"language": "Language",
-		"dark_theme": "Dark theme",
+		"theme_cycle": {
+			"system": "Theme: system. Switch to light theme",
+			"light": "Theme: light. Switch to dark theme",
+			"dark": "Theme: dark. Switch to system theme"
+		},
 		"back_to_top": "Back to top",
 		"portrait": "Portrait of {{name}}"
 	}
