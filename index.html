@@ -3,12 +3,29 @@
 	<head>
 		<meta charset="UTF-8" />
 		<script>
-			const currentPreference = localStorage.getItem("theme") ?? "system";
-			const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+			(function applySavedTheme() {
+				const THEMES = ["light", "dark", "system"];
 
-			if (currentPreference === "dark" || (currentPreference === "system" && prefersDark)) {
-				document.documentElement.classList.add("dark");
-			}
+				let currentPreference = "system";
+
+				try {
+					const storedPreference = localStorage.getItem("theme");
+
+					const isTheme = (value) => THEMES.some((theme) => theme === value);
+
+					if (isTheme(storedPreference)) {
+						currentPreference = storedPreference;
+					}
+				} catch {
+					// Site data is blocked: fall back to the system preference.
+				}
+
+				const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+				if (currentPreference === "dark" || (currentPreference === "system" && prefersDark)) {
+					document.documentElement.classList.add("dark");
+				}
+			})();
 		</script>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
