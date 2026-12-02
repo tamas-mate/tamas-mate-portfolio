@@ -1,4 +1,3 @@
-import emailjs from "@emailjs/browser";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
@@ -88,6 +87,8 @@ const ContactForm = () => {
 				"g-recaptcha-response": token,
 			};
 
+			// Loaded on send, not at startup: emailjs reads localStorage when it loads, which throws when site data is blocked.
+			const { default: emailjs } = await import("@emailjs/browser");
 			const response = await emailjs.send("contact_service", "contact_me", templateParams, {
 				publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
 			});
