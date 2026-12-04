@@ -9,11 +9,17 @@ import type { Content } from "@/types";
 
 const fallbackContent = rawFallbackContent as Content;
 
+const REQUEST_TIMEOUT_MS = 8000;
+
 export function usePortfolioContent() {
 	const query = useQuery<Content, Error>({
 		queryKey: ["portfolio_content"],
-		queryFn: async () => {
-			const { data, error } = await getSupabase().from("portfolio_content").select("content").single();
+		queryFn: async ({ signal }) => {
+			const { data, error } = await getSupabase()
+				.from("portfolio_content")
+				.select("content")
+				.abortSignal(AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]))
+				.single();
 
 			if (error) throw error;
 
