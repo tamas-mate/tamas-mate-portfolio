@@ -60,3 +60,6 @@ export const INPUTLIMITS = {
 };
 
 export const collapseTrim = (value: unknown) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim() : value);
+
+/** For the message: trims the ends only, so line breaks and paragraphs survive. */
+export const trimEnds = (value: unknown) => (typeof value === "string" ? value.trim() : value);

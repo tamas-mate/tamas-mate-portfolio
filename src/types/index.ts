@@ -40,13 +40,12 @@ export type ChildrenProvider = {
 	children: ReactNode;
 };
 
-export type FormData = {
+/** What the visitor types. Template-only values (time, CAPTCHA token) are added when sending. */
+export type ContactFormValues = {
 	name: string;
 	email: string;
 	subject: string;
 	message: string;
-	time: string;
-	"g-recaptcha-response": string;
 };
 
 export type FieldErrorMessageProps = {

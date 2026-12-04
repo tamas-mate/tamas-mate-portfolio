@@ -1,28 +1,41 @@
-import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
-import type { FormData } from "@/types";
+import type { ContactFormValues } from "@/types";
 
 import FieldErrorMessage from "./FieldErrorMessage";
 
 import SectionTitle from "@/components/ui/SectionTitle";
-import { cl, collapseTrim, getFormattedDate, INPUTLIMITS } from "@/utils/utils";
+import { cl, collapseTrim, getFormattedDate, INPUTLIMITS, trimEnds } from "@/utils/utils";
+
+// reCAPTCHA v2 has no "challenge closed" callback: if the visitor closes the image challenge,
+// executeAsync() never settles. Racing it against a timer guarantees the submission always ends.
+const RECAPTCHA_TIMEOUT_MS = 60_000;
+
+const getRecaptchaToken = async (recaptcha: ReCAPTCHA) => {
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const timeout = new Promise<null>((resolve) => {
+		timer = setTimeout(() => resolve(null), RECAPTCHA_TIMEOUT_MS);
+	});
+
+	return Promise.race([recaptcha.executeAsync(), timeout]).finally(() => clearTimeout(timer));
+};
 
 const ContactForm = () => {
 	const recaptcha = useRef<ReCAPTCHA | null>(null);
 	const sectionRef = useRef<HTMLElement | null>(null);
 	const [hasEnteredViewport, setHasEnteredViewport] = useState(false);
-	const [isPending, setIsPending] = useState(false);
 	const { t } = useTranslation();
+	const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
 	const {
 		register,
 		handleSubmit,
 		reset,
-		formState: { errors },
-	} = useForm<FormData>({
+		formState: { isSubmitting, errors },
+	} = useForm<ContactFormValues>({
 		defaultValues: {
 			name: "",
 			email: "",
@@ -66,59 +79,56 @@ const ContactForm = () => {
 		};
 	}, []);
 
-	const onSubmit = async (data: FormData) => {
+	// React Hook Form keeps isSubmitting true until this promise settles, so it is the single "pending" owner.
+	const onSubmit = async (data: ContactFormValues) => {
 		try {
-			setIsPending(true);
-
-			const token = await recaptcha.current?.executeAsync();
+			const token = recaptcha.current ? await getRecaptchaToken(recaptcha.current) : null;
 
 			if (!token) {
 				toast.error(t("contact_modal.validation.recaptcha_failed"));
-				setIsPending(false);
 				return;
 			}
 
-			const templateParams = {
-				name: data.name,
-				email: data.email,
-				title: data.subject,
-				message: data.message,
-				time: getFormattedDate(),
-				"g-recaptcha-response": token,
-			};
-
 			// Loaded on send, not at startup: emailjs reads localStorage when it loads, which throws when site data is blocked.
 			const { default: emailjs } = await import("@emailjs/browser");
-			const response = await emailjs.send("contact_service", "contact_me", templateParams, {
-				publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-			});
 
-			if (response.status === 200) {
-				toast.success(t("contact_modal.validation.success"));
-				setIsPending(false);
-				reset();
-			}
+			// EmailJS 5 resolves only for 2xx responses and rejects otherwise, so reaching the next line means "sent".
+			await emailjs.send(
+				"contact_service",
+				"contact_me",
+				{
+					name: data.name,
+					email: data.email,
+					title: data.subject,
+					message: data.message,
+					time: getFormattedDate(),
+					"g-recaptcha-response": token,
+				},
+				{
+					publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+				},
+			);
+
+			toast.success(t("contact_modal.validation.success"));
+			reset();
 		} catch (error) {
 			toast.error(t("contact_modal.validation.send_failed"));
 			console.error("Failed to send the message! Error:", error);
-			setIsPending(false);
+		} finally {
+			// Runs after success, failure, AND the early return above: a token is single-use either way.
+			recaptcha.current?.reset();
 		}
-
-		recaptcha.current?.reset();
-	};
-
-	const handleFormSubmit = (event: SubmitEvent<HTMLFormElement>) => {
-		handleSubmit(onSubmit)(event);
 	};
 
 	return (
 		<section
 			ref={sectionRef}
 			id="contact"
+			aria-labelledby="contact-title"
 			className="flex flex-col gap-y-7.5"
 			onFocusCapture={() => setHasEnteredViewport(true)}
 		>
-			<SectionTitle title={t("main.sections.contact")} iconName="contact" />
+			<SectionTitle id="contact-title" title={t("main.sections.contact")} iconName="contact" />
 			<div
 				className={cl(
 					"bg-secondary border-border-gray flex justify-center rounded-sm border border-solid px-12 py-7.5 duration-1000 motion-safe:transition-opacity motion-reduce:opacity-100 motion-reduce:transition-none",
@@ -126,7 +136,9 @@ const ContactForm = () => {
 				)}
 			>
 				<div className="w-9/12">
-					<form className="relative flex flex-col gap-y-4" onSubmit={handleFormSubmit}>
+					{/* HOF that returns an event handler which gets immediately called with the form event */}
+					{/* onSubmit never rejects (it catches everything), so the returned promise can be ignored on purpose. */}
+					<form className="relative flex flex-col gap-y-4" onSubmit={(event) => void handleSubmit(onSubmit)(event)}>
 						<div className="flex flex-col gap-y-2">
 							<label htmlFor="name" className="text-accent text-xl font-bold">
 								{t("contact_modal.form.name")}
@@ -199,9 +211,13 @@ const ContactForm = () => {
 							<textarea
 								{...register("message", {
 									required: "contact_modal.validation.message_required",
-									setValueAs: collapseTrim,
-									minLength: { value: INPUTLIMITS.message.min, message: "contact_modal.validation.message_min" },
+									setValueAs: trimEnds,
 									maxLength: { value: INPUTLIMITS.message.max, message: "contact_modal.validation.message_max" },
+									validate: {
+										minLength: (value) =>
+											String(collapseTrim(value)).length >= INPUTLIMITS.message.min ||
+											"contact_modal.validation.message_min",
+									},
 								})}
 								id="message"
 								className="input resize-y"
@@ -214,27 +230,28 @@ const ContactForm = () => {
 							<FieldErrorMessage id="message-error" field="message" error={errors.message} t={t} />
 						</div>
 						<span id="form-status" aria-live="polite" className="sr-only">
-							{isPending ? t("contact_modal.button.sending") : ""}
+							{isSubmitting ? t("contact_modal.button.sending") : ""}
 						</span>
 						<div className="flex flex-col gap-y-4">
 							<div id="captcha-help" className="sr-only">
 								{t("contact_modal.form.recaptcha")}
 							</div>
-							<ReCAPTCHA
-								ref={recaptcha}
-								sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
-								size="invisible"
-								badge="inline"
-								aria-describedby="captcha-help"
-							/>
+							{siteKey && (
+								<ReCAPTCHA
+									ref={recaptcha}
+									sitekey={siteKey}
+									size="invisible"
+									badge="inline"
+									aria-describedby="captcha-help"
+								/>
+							)}
 							<button
 								type="submit"
-								disabled={isPending}
-								aria-disabled={isPending}
-								className="flex-center bg-accent-strong hover:bg-accent-strong-hover w-full rounded-full px-4 py-2 hover:cursor-pointer disabled:cursor-not-allowed md:w-1/3"
+								disabled={isSubmitting}
+								className="group flex-center bg-accent-strong hover:bg-accent-strong-hover w-full rounded-full px-4 py-2 hover:cursor-pointer disabled:cursor-not-allowed md:w-1/3"
 							>
 								<span className="text-on-accent text-lg leading-10 font-bold">
-									{isPending ? t("contact_modal.button.sending") : t("contact_modal.button.send")}
+									{isSubmitting ? t("contact_modal.button.sending") : t("contact_modal.button.send")}
 								</span>
 							</button>
 						</div>

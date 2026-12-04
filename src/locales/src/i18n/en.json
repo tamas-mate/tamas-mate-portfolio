@@ -17,16 +17,16 @@
 			"success": "Message sent successfully!",
 			"send_failed": "Failed to send the message!",
 			"name_required": "Name is required!",
-			"name_max": "Name must be less than {{value}} characters!",
+			"name_max": "Name must be at most {{value}} characters!",
 			"e_mail_required": "E-mail is required!",
 			"e_mail_invalid": "Invalid email format!",
 			"e_mail_min": "E-mail must be at least {{value}} characters!",
-			"e_mail_max": "E-mail must be less than {{value}} characters!",
+			"e_mail_max": "E-mail must be at most {{value}} characters!",
 			"subject_required": "Subject is required!",
-			"subject_max": "Subject must be less than {{value}} characters!",
+			"subject_max": "Subject must be at most {{value}} characters!",
 			"message_required": "Message is required!",
 			"message_min": "Message must be at least {{value}} characters!",
-			"message_max": "Message must be less than {{value}} characters!"
+			"message_max": "Message must be at most {{value}} characters!"
 		},
 		"button": {
 			"send": "Send",

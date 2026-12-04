@@ -17,16 +17,16 @@
 			"success": "Mesajul a fost trimis cu succes!",
 			"send_failed": "Trimiterea mesajului a eșuat!",
 			"name_required": "Numele este obligatoriu!",
-			"name_max": "Numele trebuie să aibă mai puțin de {{value}} caractere!",
+			"name_max": "Numele poate avea cel mult {{value}} de caractere!",
 			"e_mail_required": "E-mailul este obligatoriu!",
 			"e_mail_invalid": "Format de email invalid!",
 			"e_mail_min": "E-mailul trebuie să aibă cel puțin {{value}} caractere!",
-			"e_mail_max": "E-mailul trebuie să aibă mai puțin de {{value}} caractere!",
+			"e_mail_max": "E-mailul poate avea cel mult {{value}} de caractere!",
 			"subject_required": "Subiectul este obligatoriu!",
-			"subject_max": "Subiectul trebuie să aibă mai puțin de {{value}} caractere!",
+			"subject_max": "Subiectul poate avea cel mult {{value}} de caractere!",
 			"message_required": "Mesajul este obligatoriu!",
 			"message_min": "Mesajul trebuie să aibă cel puțin {{value}} caractere!",
-			"message_max": "Mesajul trebuie să aibă mai puțin de {{value}} caractere!"
+			"message_max": "Mesajul poate avea cel mult {{value}} de caractere!"
 		},
 		"button": {
 			"send": "Trimite",

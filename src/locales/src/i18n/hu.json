@@ -26,7 +26,7 @@
 			"subject_max": "A tárgy legfeljebb {{value}} karakter lehet!",
 			"message_required": "Az üzenet megadása kötelező!",
 			"message_min": "Az üzenetnek legalább {{value}} karakterből kell állnia!",
-			"message_max": "Az üzenet legfennebb {{value}} karakter lehet!"
+			"message_max": "Az üzenet legfeljebb {{value}} karakter lehet!"
 		},
 		"button": {
 			"send": "Küldés",
