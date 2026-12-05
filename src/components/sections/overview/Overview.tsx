@@ -12,8 +12,8 @@ const Overview = ({ overview }: OverviewProps) => {
 		<section id="overview" className="flex flex-col gap-y-7.5">
 			<SectionTitle title={t("main.sections.overview")} iconName="overview" />
 			<div className="flex flex-col gap-y-7.5">
-				{overview.map((item, index) => {
-					return <OverviewContent key={"overview-content-" + index} {...item} />;
+				{overview.map((item) => {
+					return <OverviewContent key={item.description} {...item} />;
 				})}
 			</div>
 		</section>

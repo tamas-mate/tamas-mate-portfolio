@@ -1,9 +1,9 @@
 import ProjectItem from "./ProjectItem";
 
-import type { ProjectProps } from "@/types";
+import type { Project } from "@/types";
 import { imageMap, type ImageKey } from "@/utils/utils";
 
-const ProjectItemWrapper = (project: ProjectProps) => {
+const ProjectItemWrapper = (project: Project) => {
 	const getProjectImages = (projectImages: ImageKey[]) => {
 		return projectImages.map((image) => imageMap[image]);
 	};

@@ -2,24 +2,12 @@ import { useTranslation } from "react-i18next";
 
 import SVGComponent from "../../ui/SVGComponent";
 
-import type { HistoryRowProps, IconName } from "@/types";
+import type { HistoryRowProps } from "@/types";
 import { cl } from "@/utils/utils";
 import icons from "../../../assets/icons/data.json";
 
 const HistoryRow = ({ index, item, onClick }: HistoryRowProps) => {
 	const { t } = useTranslation();
-
-	const checkTitle = (title: string) => {
-		return title.includes(t("main.history.bachelor_keyword"))
-			? t("main.history.bachelor_short")
-			: title.includes(t("main.history.graduation_keyword"))
-				? t("main.history.graduation_short")
-				: title;
-	};
-
-	const checkSubtitle = (subtitle: string) => {
-		return subtitle.includes("Sapientia") ? "Sapientia" : subtitle;
-	};
 
 	return (
 		<div className="history-row-wrapper">
@@ -31,11 +19,11 @@ const HistoryRow = ({ index, item, onClick }: HistoryRowProps) => {
 			>
 				<div className="history-row-item" onClick={() => onClick(item.sectionId)}>
 					<div className="bg-light-blue dark:bg-primary/50 dark:group-hover:bg-lighter-dark3 group-hover:bg-primary mt-1.5 rounded-sm p-3">
-						<SVGComponent className={"fill-accent size-6"} {...icons[item.icon as IconName]} />
+						<SVGComponent className={"fill-accent size-6"} {...icons[item.icon]} />
 					</div>
 					<div className="flex flex-col gap-y-2">
-						<p className="text-base font-bold">{checkTitle(t(item.title))}</p>
-						<span>{checkSubtitle(t(item.subTitle))}</span>
+						<p className="text-base font-bold">{t(item.shortTitle ?? item.title)}</p>
+						<span>{t(item.shortSubTitle ?? item.subTitle)}</span>
 						<span>{t(item.location)}</span>
 						<span className="text-muted">{item.date}</span>
 					</div>

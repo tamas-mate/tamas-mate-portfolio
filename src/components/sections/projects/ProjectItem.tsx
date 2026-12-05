@@ -1,11 +1,11 @@
 import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { ProjectProps } from "@/types";
+import type { Project } from "@/types";
 
 const ProjectCarousel = lazy(() => import("./ProjectCarousel"));
 
-const ProjectItem = ({ title, description, images, technologies, status }: ProjectProps) => {
+const ProjectItem = ({ title, description, images, technologies, status }: Project) => {
 	const { t } = useTranslation();
 	const titleTxt = t(title);
 	const descTxt = t(description);

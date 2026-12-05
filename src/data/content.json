@@ -84,6 +84,7 @@
 		"timeline": {
 			"work": [
 				{
+					"id": "pegazus",
 					"title": "main.timeline.work.pegazus.title",
 					"subTitle": "main.timeline.work.pegazus.subTitle",
 					"location": "main.timeline.work.pegazus.location",
@@ -92,6 +93,7 @@
 					"extra_content": "main.timeline.work.pegazus.extra_content"
 				},
 				{
+					"id": "camelcoding",
 					"title": "main.timeline.work.camelcoding.title",
 					"subTitle": "main.timeline.work.camelcoding.subTitle",
 					"location": "main.timeline.work.camelcoding.location",
@@ -102,18 +104,23 @@
 			],
 			"education": [
 				{
+					"id": "college",
 					"title": "main.timeline.education.college.title",
 					"subTitle": "main.timeline.education.college.subTitle",
 					"location": "main.timeline.education.college.location",
 					"date": "09.2016 - 06.2019",
-					"icon": "university"
+					"icon": "university",
+					"shortTitle": "main.timeline.education.college.shortTitle",
+					"shortSubTitle": "main.timeline.education.college.shortSubTitle"
 				},
 				{
+					"id": "school",
 					"title": "main.timeline.education.school.title",
 					"subTitle": "main.timeline.education.school.subTitle",
 					"location": "main.timeline.education.school.location",
 					"date": "09.2011 - 09.2015",
-					"icon": "school"
+					"icon": "school",
+					"shortTitle": "main.timeline.education.school.shortTitle"
 				}
 			]
 		},

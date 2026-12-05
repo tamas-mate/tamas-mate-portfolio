@@ -109,12 +109,15 @@
 				"college": {
 					"title": "Bachelor's degree (BSc) - Business Informatics",
 					"subTitle": "Sapientia Hungarian University of Transylvania",
-					"location": "Miercurea Ciuc, Romania"
+					"location": "Miercurea Ciuc, Romania",
+					"shortTitle": "Bachelor's degree (BSc)",
+					"shortSubTitle": "Sapientia"
 				},
 				"school": {
 					"title": "Graduation Diploma - English bilingual track specializing in mathematics and computer science",
 					"subTitle": "Székely Mikó College",
-					"location": "Sfantu Gheorghe, Romania"
+					"location": "Sfantu Gheorghe, Romania",
+					"shortTitle": "Graduation Diploma"
 				}
 			}
 		},
@@ -136,12 +139,6 @@
 		"languages": ["Hungarian", "English", "Romanian"],
 		"quote": {
 			"text": "Every problem is a gift — without problems we would not grow."
-		},
-		"history": {
-			"bachelor_keyword": "Bachelor's",
-			"bachelor_short": "Bachelor's degree (BSc)",
-			"graduation_keyword": "Graduation",
-			"graduation_short": "Graduation Diploma"
 		}
 	},
 	"footer": {

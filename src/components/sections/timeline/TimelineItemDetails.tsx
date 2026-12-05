@@ -5,7 +5,7 @@ import SVGComponent from "../../ui/SVGComponent";
 
 import { cl } from "@/utils/utils";
 
-const TimelineItemDetails = ({ extraContent }: { extraContent: string[] }) => {
+const TimelineItemDetails = ({ extraContent }: { extraContent: string }) => {
 	const { t } = useTranslation();
 	const [isOpen, setIsOpen] = useState(false);
 	const extraContentArray = t(extraContent, { returnObjects: true }) as string[];

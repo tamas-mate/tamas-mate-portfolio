@@ -109,12 +109,15 @@
 				"college": {
 					"title": "Alapképzés (BSc) - Gazdasági informatika",
 					"subTitle": "Sapientia Erdélyi Magyar Tudományegyetem",
-					"location": "Csíkszereda, Románia"
+					"location": "Csíkszereda, Románia",
+					"shortTitle": "Alapképzés (BSc)",
+					"shortSubTitle": "Sapientia"
 				},
 				"school": {
 					"title": "Érettségi diploma - Matematika-informatika angol kéttannyelvű tagozat",
 					"subTitle": "Székely Mikó Kollégium",
-					"location": "Sepsiszentgyörgy, Románia"
+					"location": "Sepsiszentgyörgy, Románia",
+					"shortTitle": "Érettségi diploma"
 				}
 			}
 		},
@@ -136,12 +139,6 @@
 		"languages": ["Magyar", "Angol", "Román"],
 		"quote": {
 			"text": "Minden probléma ajándék — problémák nélkül nem fejlődnénk."
-		},
-		"history": {
-			"bachelor_keyword": "Alapképzés",
-			"bachelor_short": "Alapképzés (BSc)",
-			"graduation_keyword": "Érettségi",
-			"graduation_short": "Érettségi diploma"
 		}
 	},
 	"footer": {

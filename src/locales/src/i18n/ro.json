@@ -109,12 +109,15 @@
 				"college": {
 					"title": "Licență (BSc) - Informatică Economică",
 					"subTitle": "Universitatea Sapientia",
-					"location": "Miercurea Ciuc, România"
+					"location": "Miercurea Ciuc, România",
+					"shortTitle": "Licență (BSc)",
+					"shortSubTitle": "Sapientia"
 				},
 				"school": {
 					"title": "Diplomă de absolvire - specializare matematică-informatică cu studiul bilingv a limbii engleze",
 					"subTitle": "Colegiul Național Székely Mikó",
-					"location": "Sfântu Gheorghe, România"
+					"location": "Sfântu Gheorghe, România",
+					"shortTitle": "Diplomă de absolvire"
 				}
 			}
 		},
@@ -136,12 +139,6 @@
 		"languages": ["Maghiară", "Engleză", "Română"],
 		"quote": {
 			"text": "Fiecare problemă este un dar — fără probleme nu am crește."
-		},
-		"history": {
-			"bachelor_keyword": "Licență",
-			"bachelor_short": "Licență (BSc)",
-			"graduation_keyword": "Diplomă de",
-			"graduation_short": "Diplomă de absolvire"
 		}
 	},
 	"footer": {
