@@ -7,9 +7,11 @@ const Timeline = ({ sectionId, title, iconName, timelineContent }: TimeLineProps
 	return (
 		<section id={sectionId} className="flex flex-col gap-y-7.5">
 			<SectionTitle title={title} iconName={iconName} />
-			{timelineContent.map((entry) => {
-				return <TimelineItem key={entry.id} {...entry} />;
-			})}
+			<ol className="flex flex-col gap-y-7.5">
+				{timelineContent.map((entry) => {
+					return <TimelineItem key={entry.id} {...entry} />;
+				})}
+			</ol>
 		</section>
 	);
 };
