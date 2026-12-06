@@ -145,6 +145,7 @@
 		"copyright": "Toate drepturile rezervate"
 	},
 	"a11y": {
+		"skip_to_content": "Salt la conținutul principal",
 		"menu": "Meniu",
 		"open_navigation": "Deschide meniul de navigare",
 		"close_navigation": "Închide meniul de navigare",

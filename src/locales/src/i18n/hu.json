@@ -145,6 +145,7 @@
 		"copyright": "Minden jog fenntartva"
 	},
 	"a11y": {
+		"skip_to_content": "Ugrás a fő tartalomra",
 		"menu": "Menü",
 		"open_navigation": "Navigációs menü megnyitása",
 		"close_navigation": "Navigációs menü bezárása",

@@ -1,6 +1,5 @@
-import type { ReactNode, Ref } from "react";
+import type { ReactNode } from "react";
 import type { FieldError } from "react-hook-form";
-import type Swiper from "swiper";
 
 import type icons from "@/assets/icons/data.json";
 import type { INPUTLIMITS } from "@/utils/utils";
@@ -23,13 +22,6 @@ export type ModalContextType = {
 	isModalOpen: boolean;
 	openModal: () => void;
 	closeModal: () => void;
-};
-
-export type SwiperContextType = {
-	lockSwiper: () => void;
-	unlockSwiper: () => void;
-	outerSwiperRef: Ref<Swiper>;
-	setSwiperRef: (el: Swiper | null) => void;
 };
 
 export type ScrollButtonProps = {
@@ -173,7 +165,6 @@ export type OverviewProps = {
 };
 
 export type TimeLineProps = {
-	ref: Ref<HTMLElement>;
 	sectionId: TimelineSectionId;
 	title: string;
 	iconName: "work" | "education";
@@ -197,13 +188,11 @@ export type HistoryItem = TimelineEntry & {
 
 export type HistoryProps = {
 	timeline: Content["main"]["timeline"];
-	onClick: (id: string) => void;
 };
 
 export type HistoryRowProps = {
 	index: number;
 	item: HistoryItem;
-	onClick: (id: string) => void;
 };
 
 export type FooterProps = Pick<Content["header"], "name" | "role"> & Content["footer"];

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import ScrollButton from "./components/ScrollButton";
 import Footer from "./components/ui/Footer";
 import Header from "./components/ui/Header";
@@ -8,6 +10,7 @@ import { usePortfolioContent } from "./hooks/usePortfolioContent";
 
 const App = () => {
 	const { showInitialLoader, content } = usePortfolioContent();
+	const { t } = useTranslation();
 
 	const handleScrollToTop = () => {
 		// No behavior option: <html>'s CSS decides (smooth, or instant with reduced motion).
@@ -19,14 +22,18 @@ const App = () => {
 	if (showInitialLoader) return <LoadingSpinner />;
 
 	return (
-		<>
-			<div className="flex w-full flex-col items-center gap-y-15">
-				<Header {...content.header} />
-				<Main {...content.main} />
-				<ScrollButton onClick={handleScrollToTop} />
-				<Footer name={content.header.name} role={content.header.role} copyright={content.footer.copyright} />
-			</div>
-		</>
+		<div className="flex w-full flex-col items-center gap-y-15">
+			<a
+				href="#main-content"
+				className="bg-secondary sr-only z-50 rounded-sm px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:px-4 focus:py-2"
+			>
+				{t("a11y.skip_to_content")}
+			</a>
+			<Header {...content.header} />
+			<Main {...content.main} />
+			<ScrollButton onClick={handleScrollToTop} />
+			<Footer name={content.header.name} role={content.header.role} copyright={content.footer.copyright} />
+		</div>
 	);
 };
 

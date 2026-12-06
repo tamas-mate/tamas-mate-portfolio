@@ -5,13 +5,11 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import { useTheme } from "@/context/theme/theme-context";
 
-import { useSwiper } from "@/context/swiper/swiper-context";
 import type { ProjectCarouselProps } from "@/types";
 import { cl } from "@/utils/utils";
 
 const ProjectCarousel = ({ images, title }: ProjectCarouselProps) => {
 	const { isDark } = useTheme();
-	const { lockSwiper, unlockSwiper } = useSwiper();
 
 	return (
 		<Swiper
@@ -20,14 +18,12 @@ const ProjectCarousel = ({ images, title }: ProjectCarouselProps) => {
 				delay: 5000,
 				disableOnInteraction: true,
 			}}
+			loop
 			navigation
 			nested
 			grabCursor
 			spaceBetween={25}
 			className={cl("project-carousel h-80 w-full lg:h-160", isDark && "project-swiper-dark")}
-			onTouchStart={lockSwiper}
-			onSliderFirstMove={lockSwiper}
-			onTouchEnd={unlockSwiper}
 		>
 			{images.map((image, index) => (
 				<SwiperSlide key={title + " image " + index}>
