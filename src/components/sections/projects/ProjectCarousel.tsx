@@ -3,14 +3,9 @@ import "swiper/css/navigation";
 import { Autoplay, Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { useTheme } from "@/context/theme/theme-context";
-
 import type { ProjectCarouselProps } from "@/types";
-import { cl } from "@/utils/utils";
 
 const ProjectCarousel = ({ images, title }: ProjectCarouselProps) => {
-	const { isDark } = useTheme();
-
 	return (
 		<Swiper
 			modules={[Autoplay, Navigation]}
@@ -23,7 +18,7 @@ const ProjectCarousel = ({ images, title }: ProjectCarouselProps) => {
 			nested
 			grabCursor
 			spaceBetween={25}
-			className={cl("project-carousel h-80 w-full lg:h-160", isDark && "project-swiper-dark")}
+			className="project-carousel h-80 w-full lg:h-160"
 		>
 			{images.map((image, index) => (
 				<SwiperSlide key={title + " image " + index}>

@@ -8,12 +8,9 @@ import SectionTitle from "../../ui/SectionTitle";
 import SectionWrapper from "../../ui/SectionWrapper";
 import ProjectItemWrapper from "./ProjectItemWrapper";
 
-import { useTheme } from "@/context/theme/theme-context";
 import type { ProjectsProps } from "@/types";
-import { cl } from "@/utils/utils";
 
 const Projects = ({ projects }: ProjectsProps) => {
-	const { isDark } = useTheme();
 	const { t } = useTranslation();
 
 	return (
@@ -30,7 +27,7 @@ const Projects = ({ projects }: ProjectsProps) => {
 						grabCursor
 						spaceBetween={25}
 						autoHeight
-						className={cl("", isDark && "project-swiper-dark")}
+						className="project-slider"
 					>
 						{projects.map((project) => (
 							<SwiperSlide key={project.title} className="w-full p-1">

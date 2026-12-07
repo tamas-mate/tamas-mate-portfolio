@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
-@custom-variant hover (&:hover);
 
 @layer base {
 	:root {
@@ -99,19 +98,20 @@
 		transform: rotate(-45deg) translateY(6px) translateX(-6px);
 	}
 
-	.project-swiper-dark {
-		--swiper-navigation-color: #48e5c2;
-		--swiper-pagination-color: #48e5c2;
+	/* Library variables declared on the library's own element beat their :root defaults, whatever the layer. */
+	.swiper {
+		--swiper-theme-color: var(--color-accent);
 	}
 
-	.swiper-wrapper {
+	/* Room for the outer slider's pagination bullets, scoped so the nested gallery is not affected. */
+	.project-slider > .swiper-wrapper {
 		margin-bottom: 2.5rem;
 	}
 
-	.project-carousel .swiper-wrapper {
-		margin-bottom: 0;
-	}
-
+	/*
+	* The outer slider uses autoHeight. Swiper's unlayered `.swiper-autoheight .swiper-slide { height: auto }`
+	* also matches the nested gallery's slides, and unlayered CSS beats every @layer rule, so only !important wins.
+	*/
 	.project-carousel .swiper-slide {
 		height: 100% !important;
 	}
