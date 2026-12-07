@@ -6,7 +6,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import SectionTitle from "../../ui/SectionTitle";
 import SectionWrapper from "../../ui/SectionWrapper";
-import ProjectItemWrapper from "./ProjectItemWrapper";
+import ProjectItem from "./ProjectItem";
 
 import type { ProjectsProps } from "@/types";
 
@@ -18,7 +18,7 @@ const Projects = ({ projects }: ProjectsProps) => {
 			<SectionTitle title={t("main.sections.projects")} iconName="projects" />
 			<SectionWrapper>
 				{projects.length === 1 ? (
-					<ProjectItemWrapper {...projects[0]} />
+					<ProjectItem {...projects[0]} />
 				) : (
 					<Swiper
 						modules={[Pagination]}
@@ -31,7 +31,7 @@ const Projects = ({ projects }: ProjectsProps) => {
 					>
 						{projects.map((project) => (
 							<SwiperSlide key={project.title} className="w-full p-1">
-								<ProjectItemWrapper {...project} />
+								<ProjectItem {...project} />
 							</SwiperSlide>
 						))}
 					</Swiper>
