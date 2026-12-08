@@ -157,6 +157,18 @@
 			"dark": "Temă: întunecată. Comută la tema sistemului"
 		},
 		"back_to_top": "Înapoi sus",
-		"portrait": "Portretul lui {{name}}"
+		"portrait": "Portretul lui {{name}}",
+		"carousel": "carusel",
+		"slide": "diapozitiv",
+		"projects": {
+			"go_to": "Mergi la proiectul {{index}}",
+			"slide_label": "Proiectul {{index}} din {{slidesLength}}"
+		},
+		"gallery": {
+			"previous": "Captura de ecran anterioară",
+			"next": "Captura de ecran următoare",
+			"slide_label": "Captura de ecran {{index}} din {{slidesLength}}",
+			"image": "{{title}}, captura de ecran {{index}}"
+		}
 	}
 }

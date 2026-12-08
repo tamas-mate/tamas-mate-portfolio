@@ -157,6 +157,18 @@
 			"dark": "Theme: dark. Switch to system theme"
 		},
 		"back_to_top": "Back to top",
-		"portrait": "Portrait of {{name}}"
+		"portrait": "Portrait of {{name}}",
+		"carousel": "carousel",
+		"slide": "slide",
+		"projects": {
+			"go_to": "Go to project {{index}}",
+			"slide_label": "Project {{index}} of {{slidesLength}}"
+		},
+		"gallery": {
+			"previous": "Previous screenshot",
+			"next": "Next screenshot",
+			"slide_label": "Screenshot {{index}} of {{slidesLength}}",
+			"image": "{{title}}, screenshot {{index}}"
+		}
 	}
 }

@@ -157,6 +157,18 @@
 			"dark": "Téma: sötét. Váltás a rendszerbeállításra"
 		},
 		"back_to_top": "Vissza az oldal tetejére",
-		"portrait": "{{name}} portréja"
+		"portrait": "{{name}} portréja",
+		"carousel": "karusszel",
+		"slide": "dia",
+		"projects": {
+			"go_to": "{{index}}. projekt megjelenítése",
+			"slide_label": "Projekt: {{index}} / {{slidesLength}}"
+		},
+		"gallery": {
+			"previous": "Előző képernyőkép",
+			"next": "Következő képernyőkép",
+			"slide_label": "Képernyőkép: {{index}} / {{slidesLength}}",
+			"image": "{{title}} – {{index}}. képernyőkép"
+		}
 	}
 }
