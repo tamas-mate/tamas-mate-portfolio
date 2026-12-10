@@ -156,13 +156,11 @@ export type ProjectsProps = {
 	projects: Project[];
 };
 
-export type OverviewContentProps = OverviewEntry & {
-	className?: string;
-};
-
 export type OverviewProps = {
 	overview: OverviewEntry[];
 };
+
+export type OverviewContentProps = OverviewEntry;
 
 export type TimeLineProps = {
 	sectionId: TimelineSectionId;

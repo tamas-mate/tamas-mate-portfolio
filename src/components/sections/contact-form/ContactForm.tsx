@@ -4,11 +4,11 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
-import type { ContactFormValues } from "@/types";
-
+import Panel from "@/components/ui/Panel";
+import PortfolioSection from "@/components/ui/PortfolioSection";
 import FieldErrorMessage from "./FieldErrorMessage";
 
-import SectionTitle from "@/components/ui/SectionTitle";
+import type { ContactFormValues } from "@/types";
 import { cl, collapseTrim, getFormattedDate, INPUTLIMITS, trimEnds } from "@/utils/utils";
 
 // reCAPTCHA v2 has no "challenge closed" callback: if the visitor closes the image challenge,
@@ -26,7 +26,7 @@ const getRecaptchaToken = async (recaptcha: ReCAPTCHA) => {
 
 const ContactForm = () => {
 	const recaptcha = useRef<ReCAPTCHA | null>(null);
-	const sectionRef = useRef<HTMLElement | null>(null);
+	const panelRef = useRef<HTMLDivElement | null>(null);
 	const [hasEnteredViewport, setHasEnteredViewport] = useState(false);
 	const { t } = useTranslation();
 	const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
@@ -45,7 +45,7 @@ const ContactForm = () => {
 	});
 
 	useEffect(() => {
-		const sectionRefCurrent = sectionRef.current;
+		const panelRefCurrent = panelRef.current;
 
 		const createObserver = () => {
 			const handleIntersect = (entries: IntersectionObserverEntry[], observer: IntersectionObserver) => {
@@ -63,8 +63,8 @@ const ContactForm = () => {
 
 			const observer = new IntersectionObserver(handleIntersect, options);
 
-			if (sectionRefCurrent) {
-				observer.observe(sectionRefCurrent);
+			if (panelRefCurrent) {
+				observer.observe(panelRefCurrent);
 			}
 
 			return observer;
@@ -73,8 +73,8 @@ const ContactForm = () => {
 		const observer = createObserver();
 
 		return () => {
-			if (sectionRefCurrent) {
-				observer.unobserve(sectionRefCurrent);
+			if (panelRefCurrent) {
+				observer.unobserve(panelRefCurrent);
 			}
 		};
 	}, []);
@@ -121,19 +121,14 @@ const ContactForm = () => {
 	};
 
 	return (
-		<section
-			ref={sectionRef}
-			id="contact"
-			aria-labelledby="contact-title"
-			className="flex flex-col gap-y-7.5"
-			onFocusCapture={() => setHasEnteredViewport(true)}
-		>
-			<SectionTitle id="contact-title" title={t("main.sections.contact")} iconName="contact" />
-			<div
+		<PortfolioSection id="contact" title={t("main.sections.contact")} iconName="contact">
+			<Panel
+				ref={panelRef}
 				className={cl(
-					"bg-secondary border-border-gray flex justify-center rounded-sm border border-solid px-12 py-7.5 duration-1000 motion-safe:transition-opacity motion-reduce:opacity-100 motion-reduce:transition-none",
+					"flex justify-center duration-1000 motion-safe:transition-opacity motion-reduce:opacity-100 motion-reduce:transition-none",
 					hasEnteredViewport ? "opacity-100" : "opacity-0",
 				)}
+				onFocusCapture={() => setHasEnteredViewport(true)}
 			>
 				<div className="w-9/12">
 					{/* HOF that returns an event handler which gets immediately called with the form event */}
@@ -257,8 +252,8 @@ const ContactForm = () => {
 						</div>
 					</form>
 				</div>
-			</div>
-		</section>
+			</Panel>
+		</PortfolioSection>
 	);
 };
 
