@@ -130,7 +130,7 @@ const ContactForm = () => {
 				)}
 				onFocusCapture={() => setHasEnteredViewport(true)}
 			>
-				<div className="w-9/12">
+				<div className="w-full sm:w-9/12">
 					{/* HOF that returns an event handler which gets immediately called with the form event */}
 					{/* onSubmit never rejects (it catches everything), so the returned promise can be ignored on purpose. */}
 					<form className="relative flex flex-col gap-y-4" onSubmit={(event) => void handleSubmit(onSubmit)(event)}>

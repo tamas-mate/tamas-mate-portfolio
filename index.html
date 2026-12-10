@@ -44,7 +44,8 @@
 				gap: 1rem;
 				align-items: center;
 				justify-content: center;
-				height: 100vh;
+				height: 100vh; /* fallback for browsers without dvh */
+				height: 100dvh;
 				background-color: #f3f5f7;
 				color: #121212;
 				font-family: system-ui, sans-serif;

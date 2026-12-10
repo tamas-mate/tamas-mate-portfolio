@@ -4,17 +4,18 @@ import Panel from "@/components/ui/Panel";
 import PortfolioSection from "@/components/ui/PortfolioSection";
 import Skill from "./Skill";
 
+import { useTranslatedList } from "@/hooks/useTranslatedList";
 import type { SkillsProps } from "@/types";
 
 const Skills = ({ skills }: SkillsProps) => {
 	const { t } = useTranslation();
-	const skillsArray = t(skills, { returnObjects: true }) as string[];
+	const skillList = useTranslatedList(skills);
 
 	return (
 		<PortfolioSection id="skills" title={t("main.sections.skills")} iconName="skills">
 			<Panel>
-				<ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-					{skillsArray.map((skill) => {
+				<ul className="xsl:grid-cols-2 grid grid-cols-1 gap-4 lg:grid-cols-3">
+					{skillList.map((skill) => {
 						return <Skill key={skill} skill={skill} />;
 					})}
 				</ul>
