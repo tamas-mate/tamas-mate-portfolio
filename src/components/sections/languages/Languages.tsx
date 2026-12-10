@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-import SectionTitle from "../../ui/SectionTitle";
+import Panel from "@/components/ui/Panel";
+import PortfolioSection from "@/components/ui/PortfolioSection";
 import SVGComponent from "../../ui/SVGComponent";
 
 import type { LanguagesProps } from "@/types";
@@ -10,9 +11,8 @@ const Languages = ({ languages }: LanguagesProps) => {
 	const languagesArray = t(languages, { returnObjects: true }) as string[];
 
 	return (
-		<section id="languages" className="flex flex-col gap-y-7.5">
-			<SectionTitle title={t("main.sections.languages")} iconName="languages" />
-			<div className="bg-secondary border-border-gray xsl:flex-row xsl:gap-y-0 flex flex-col gap-y-6 rounded-sm border border-solid px-12 py-7.5">
+		<PortfolioSection id="languages" title={t("main.sections.languages")} iconName="languages">
+			<Panel className="xsl:flex-row xsl:gap-y-0 flex flex-col gap-y-6">
 				{languagesArray.map((language) => {
 					return (
 						<div className="flex w-1/3 items-center justify-start gap-2" key={"language-" + language}>
@@ -27,8 +27,8 @@ const Languages = ({ languages }: LanguagesProps) => {
 						</div>
 					);
 				})}
-			</div>
-		</section>
+			</Panel>
+		</PortfolioSection>
 	);
 };
 
