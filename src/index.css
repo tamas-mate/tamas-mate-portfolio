@@ -117,7 +117,7 @@
 	}
 
 	.history-wrapper {
-		@apply bg-secondary border-border-gray lg:before:bg-border-gray dark:lg:before:bg-gray/35 relative flex w-full flex-col items-center gap-y-12 rounded-sm border border-solid px-12 py-7.5 lg:before:absolute lg:before:top-0 lg:before:bottom-0 lg:before:left-1/2 lg:before:my-7.5 lg:before:w-1;
+		@apply lg:before:bg-border-gray dark:lg:before:bg-gray/35 relative flex w-full flex-col items-center gap-y-12 lg:before:absolute lg:before:top-0 lg:before:bottom-0 lg:before:left-1/2 lg:before:my-7.5 lg:before:w-1;
 	}
 
 	.history-row-wrapper {
