@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-import SectionTitle from "../../ui/SectionTitle";
+import Panel from "@/components/ui/Panel";
+import PortfolioSection from "@/components/ui/PortfolioSection";
 import SVGComponent from "../../ui/SVGComponent";
 
 import type { QuoteProps } from "@/types";
@@ -10,9 +11,8 @@ const Quote = ({ text, author }: QuoteProps) => {
 	const { t } = useTranslation();
 
 	return (
-		<section id="quote" className="flex flex-col gap-y-7.5">
-			<SectionTitle title={t("main.sections.quote")} iconName="quote" />
-			<div className="bg-secondary border-border-gray rounded-sm border border-solid px-12 py-7.5">
+		<PortfolioSection id="quote" title={t("main.sections.quote")} iconName="quote">
+			<Panel>
 				<div className="relative min-h-15 w-full">
 					<div className={"absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform"}>
 						<SVGComponent className={"fill-lighter-dark3/50 size-25"} {...icons["quote"]} />
@@ -24,8 +24,8 @@ const Quote = ({ text, author }: QuoteProps) => {
 						<figcaption className="text-muted text-sm">{author}</figcaption>
 					</figure>
 				</div>
-			</div>
-		</section>
+			</Panel>
+		</PortfolioSection>
 	);
 };
 
