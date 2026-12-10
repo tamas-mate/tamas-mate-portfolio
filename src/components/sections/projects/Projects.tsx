@@ -5,8 +5,8 @@ import "swiper/css/pagination";
 import { A11y, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import SectionTitle from "../../ui/SectionTitle";
-import SectionWrapper from "../../ui/SectionWrapper";
+import Panel from "@/components/ui/Panel";
+import PortfolioSection from "@/components/ui/PortfolioSection";
 import ProjectItem from "./ProjectItem";
 
 import type { ProjectsProps } from "@/types";
@@ -39,15 +39,8 @@ const Projects = ({ projects }: ProjectsProps) => {
 	const [activeIndex, setActiveIndex] = useState(0);
 
 	return (
-		<section
-			id="projects"
-			aria-labelledby="projects-title"
-			className="flex flex-col gap-y-7.5"
-			onClick={focusProjectOnBulletPress}
-			onKeyDown={preventSpaceScroll}
-		>
-			<SectionTitle id="projects-title" title={t("main.sections.projects")} iconName="projects" />
-			<SectionWrapper>
+		<PortfolioSection id="projects" title={t("main.sections.projects")} iconName="projects">
+			<Panel onClick={focusProjectOnBulletPress} onKeyDown={preventSpaceScroll}>
 				{projects.length === 1 ? (
 					<ProjectItem {...projects[0]} />
 				) : (
@@ -76,8 +69,8 @@ const Projects = ({ projects }: ProjectsProps) => {
 						))}
 					</Swiper>
 				)}
-			</SectionWrapper>
-		</section>
+			</Panel>
+		</PortfolioSection>
 	);
 };
 
