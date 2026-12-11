@@ -15,9 +15,7 @@ const ProjectItem = ({ title, description, images, technologies, status }: Proje
 		<div className="flex flex-col gap-y-4">
 			{imageUrls.length > 0 && (
 				<Suspense
-					fallback={
-						<div className="bg-light-blue dark:bg-lighter-dark3 h-80 w-full rounded-md motion-safe:animate-pulse lg:h-160" />
-					}
+					fallback={<div className="bg-surface-muted h-80 w-full rounded-md motion-safe:animate-pulse lg:h-160" />}
 				>
 					<ProjectCarousel images={imageUrls} title={titleTxt} />
 				</Suspense>

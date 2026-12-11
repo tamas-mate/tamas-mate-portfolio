@@ -19,7 +19,7 @@ const TimelineItem = ({ id, icon, title, subTitle, location, date, extra_content
 					extraContentKey && "lg:grid-cols-[auto_12.5rem_1fr]",
 				)}
 			>
-				<div className="bg-light-blue dark:bg-lighter-dark3 mt-1.5 rounded-sm p-3">
+				<div className="bg-surface-muted mt-1.5 rounded-sm p-3">
 					<SVGComponent className="fill-accent size-6" {...icons[icon]} />
 				</div>
 				<div className="flex flex-col gap-y-2">

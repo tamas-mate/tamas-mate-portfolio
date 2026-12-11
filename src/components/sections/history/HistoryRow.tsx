@@ -19,7 +19,7 @@ const HistoryRow = ({ index, item }: HistoryRowProps) => {
 			>
 				{/* A real link: reachable with Tab, announced as a link, works with middle-click and the URL. */}
 				<a href={`#${item.sectionId}`} className="history-row-item">
-					<div className="bg-light-blue dark:bg-primary/50 dark:group-hover:bg-lighter-dark3 group-hover:bg-primary mt-1.5 rounded-sm p-3">
+					<div className="bg-light-blue dark:bg-primary/50 dark:group-hover:bg-surface-muted group-hover:bg-primary mt-1.5 rounded-sm p-3">
 						<SVGComponent className={"fill-accent size-6"} {...icons[item.icon]} />
 					</div>
 					<div className="flex flex-col gap-y-2">

@@ -2,15 +2,34 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+	/* Theme-dependent tokens: light values here, dark overrides in html.dark below. */
+	--color-primary: #f3f5f7;
+	--color-text-primary: #121212;
+	--color-secondary: #ffffff;
+	--color-accent: #3983fa; /* icons, borders, large text */
+	--color-accent-strong: #2563eb; /* small text and solid buttons: 5.17:1 on white */
+	--color-accent-strong-hover: #1d4ed8;
+	--color-on-accent: #ffffff; /* text on accent-strong */
+	--color-muted: #6b6b6b; /* secondary text: 4.6:1 or better on every light surface */
+	--color-border-gray: #d9e6f1;
+	--color-surface-muted: #e4f0fe;
+
+	/* Fixed tokens */
+	--color-watermark: #282828;
+	--color-gray: #888888;
+	--color-gray-2: #333333;
+	--color-light-blue: #e4f0fe;
+	--color-theme-switcher-bg: #1e1e1e;
+	--font-sans:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--breakpoint-xsl: 31.25rem;
+	--breakpoint-3xl: 110rem;
+	--breakpoint-4xl: 160rem;
+}
+
 @layer base {
 	:root {
-		--color-primary: #f3f5f7;
-		--color-text-primary: #121212;
-		--color-secondary: #ffffff;
-		--color-accent: #3983fa;
-		--color-border-gray: #d9e6f1;
-		--color-lighter-dark3: #e4f0fe;
-		--toastify-color-success: var(--color-accent);
 		--swiper-pagination-bullet-size: 12px;
 		--swiper-pagination-bullet-inactive-color: var(--color-gray);
 	}
@@ -25,16 +44,11 @@
 		--color-on-accent: #121212;
 		--color-muted: #a3a3a3;
 		--color-border-gray: #262626;
-		--color-lighter-dark3: #333333;
-		--toastify-color-success: var(--color-accent);
+		--color-surface-muted: #333333;
 	}
 
-	html {
-		scrollbar-gutter: stable;
-	}
-
-	html:has(dialog:modal) {
-		overflow: hidden;
+	body {
+		@apply text-text-primary bg-primary font-sans;
 	}
 
 	/* One visible focus indicator for every keyboard-focused control. */
@@ -48,8 +62,13 @@
 		outline: none;
 	}
 
-	body {
-		@apply text-text-primary bg-primary font-sans;
+	html {
+		scrollbar-gutter: stable;
+	}
+
+	/* While the mobile menu dialog is open, the page behind it must not scroll. */
+	html:has(dialog:modal) {
+		overflow: hidden;
 	}
 
 	@media (max-width: 1280px) {
@@ -103,6 +122,12 @@
 		--swiper-theme-color: var(--color-accent);
 	}
 
+	/* The icon and bar variables are already resolved on :root, so override them, not --toastify-color-success. */
+	.Toastify {
+		--toastify-icon-color-success: var(--color-accent);
+		--toastify-color-progress-success: var(--color-accent);
+	}
+
 	/* Room for the outer slider's pagination bullets, scoped so the nested gallery is not affected. */
 	.project-slider > .swiper-wrapper {
 		margin-bottom: 2.5rem;
@@ -125,31 +150,8 @@
 	}
 
 	.history-row-item {
-		@apply bg-primary dark:bg-lighter-dark3 dark:group-hover:bg-primary group-hover:bg-light-blue flex w-87.5 items-start justify-start gap-10 rounded-sm py-5 pl-10;
+		@apply bg-primary dark:bg-surface-muted dark:group-hover:bg-primary group-hover:bg-light-blue flex w-87.5 items-start justify-start gap-10 rounded-sm py-5 pl-10;
 	}
-}
-
-@theme {
-	--color-primary: var(--color-primary);
-	--color-text-primary: var(--color-text);
-	--color-secondary: var(--color-secondary);
-	--color-accent: var(--color-accent);
-	--color-accent-strong: #2563eb; /* small text and solid buttons: 5.17:1 on white */
-	--color-accent-strong-hover: #1d4ed8;
-	--color-on-accent: #ffffff; /* text on accent-strong */
-	--color-muted: #6b6b6b; /* secondary text: 4.6:1 or better on every light surface */
-	--color-border-gray: var(--color-border-gray);
-	--color-lighter-dark2: #282828;
-	--color-lighter-dark3: var(--color-lighter-dark3);
-	--color-gray: #888888;
-	--color-gray-2: #333333;
-	--color-light-blue: #e4f0fe;
-	--color-theme-switcher-bg: #1e1e1e;
-	--font-sans:
-		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-	--breakpoint-xsl: 31.25rem;
-	--breakpoint-3xl: 110rem;
-	--breakpoint-4xl: 160rem;
 }
 
 @utility flex-center {
