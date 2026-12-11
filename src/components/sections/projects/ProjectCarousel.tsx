@@ -8,11 +8,14 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import type { ProjectCarouselProps } from "@/types";
 
 const ProjectCarousel = ({ images, title }: ProjectCarouselProps) => {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const [activeIndex, setActiveIndex] = useState(0);
 
 	return (
 		<Swiper
+			// Swiper writes its a11y labels only when it starts, so a new language restarts it, on the same screenshot.
+			key={i18n.language}
+			initialSlide={activeIndex}
 			modules={[A11y, Navigation]}
 			navigation
 			a11y={{

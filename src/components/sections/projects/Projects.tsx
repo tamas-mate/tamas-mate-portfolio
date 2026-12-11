@@ -35,7 +35,7 @@ const preventSpaceScroll = (event: KeyboardEvent<HTMLElement>) => {
 };
 
 const Projects = ({ projects }: ProjectsProps) => {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const [activeIndex, setActiveIndex] = useState(0);
 
 	return (
@@ -45,6 +45,9 @@ const Projects = ({ projects }: ProjectsProps) => {
 					<ProjectItem {...projects[0]} />
 				) : (
 					<Swiper
+						// Swiper writes its a11y labels only when it starts, so a new language restarts it, on the same project.
+						key={i18n.language}
+						initialSlide={activeIndex}
 						modules={[A11y, Pagination]}
 						pagination={{ clickable: true }}
 						a11y={{
