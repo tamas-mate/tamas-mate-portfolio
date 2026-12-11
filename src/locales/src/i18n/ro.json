@@ -158,6 +158,9 @@
 		},
 		"back_to_top": "Înapoi sus",
 		"portrait": "Portretul lui {{name}}",
+		"linkedin": "Profil LinkedIn (se deschide într-o filă nouă)",
+		"github": "Profil GitHub (se deschide într-o filă nouă)",
+		"notifications": "Notificări",
 		"carousel": "carusel",
 		"slide": "diapozitiv",
 		"projects": {

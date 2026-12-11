@@ -158,6 +158,9 @@
 		},
 		"back_to_top": "Back to top",
 		"portrait": "Portrait of {{name}}",
+		"linkedin": "LinkedIn profile (opens in a new tab)",
+		"github": "GitHub profile (opens in a new tab)",
+		"notifications": "Notifications",
 		"carousel": "carousel",
 		"slide": "slide",
 		"projects": {

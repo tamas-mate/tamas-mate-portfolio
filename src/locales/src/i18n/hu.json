@@ -158,6 +158,9 @@
 		},
 		"back_to_top": "Vissza az oldal tetejére",
 		"portrait": "{{name}} portréja",
+		"linkedin": "LinkedIn-profil (új lapon nyílik meg)",
+		"github": "GitHub-profil (új lapon nyílik meg)",
+		"notifications": "Értesítések",
 		"carousel": "karusszel",
 		"slide": "dia",
 		"projects": {

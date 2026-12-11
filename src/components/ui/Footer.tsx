@@ -20,11 +20,11 @@ const Footer = ({ name, role, copyright }: FooterProps) => {
 					href="https://www.linkedin.com/in/tamasmate/"
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label="LinkedIn Profile"
+					aria-label={t("a11y.linkedin")}
 				>
 					<SVGComponent className="hover:fill-accent size-5 fill-white" {...icons["linkedin"]} />
 				</a>
-				<a href="https://github.com/tamas-mate" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+				<a href="https://github.com/tamas-mate" target="_blank" rel="noopener noreferrer" aria-label={t("a11y.github")}>
 					<SVGComponent className="hover:fill-accent size-5 fill-white" {...icons["github"]} />
 				</a>
 			</div>

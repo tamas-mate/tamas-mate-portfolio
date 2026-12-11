@@ -37,7 +37,6 @@ export function cl(...classes: ClassValue[]) {
 }
 
 export const toastContainerConfig: ToastContainerProps = {
-	["aria-label"]: "Form Notification",
 	position: "bottom-center",
 	autoClose: 5000,
 	hideProgressBar: false,
