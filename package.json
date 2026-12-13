@@ -4,11 +4,11 @@
 	"version": "0.0.0",
 	"type": "module",
 	"scripts": {
-		"dev": "vite --host",
+		"dev": "vite",
 		"build": "tsc -b && vite build",
 		"analyze": "cross-env ANALYZE=true vite build",
 		"lint": "eslint .",
-		"preview": "vite preview --host",
+		"preview": "vite preview",
 		"pretty": "prettier --write \"./**/*.{js,ts,jsx,tsx,css,json,cjs,cts,mjs,mts,vue,astro}\"",
 		"format:check": "prettier --check \"./**/*.{js,ts,jsx,tsx,css,json,cjs,cts,mjs,mts}\"",
 		"test": "vitest",
