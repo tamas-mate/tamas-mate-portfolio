@@ -10,7 +10,9 @@
 		"lint": "eslint .",
 		"preview": "vite preview --host",
 		"pretty": "prettier --write \"./**/*.{js,ts,jsx,tsx,css,json,cjs,cts,mjs,mts,vue,astro}\"",
-		"format:check": "prettier --check \"./**/*.{js,ts,jsx,tsx,css,json,cjs,cts,mjs,mts}\""
+		"format:check": "prettier --check \"./**/*.{js,ts,jsx,tsx,css,json,cjs,cts,mjs,mts}\"",
+		"test": "vitest",
+		"test:run": "vitest run"
 	},
 	"dependencies": {
 		"@emailjs/browser": "^5.0.3",
@@ -35,6 +37,10 @@
 		"@eslint/js": "^10.0.1",
 		"@rolldown/plugin-babel": "^0.2.4",
 		"@tanstack/eslint-plugin-query": "^5.104.1",
+		"@testing-library/dom": "^10.4.2",
+		"@testing-library/jest-dom": "^8.0.0",
+		"@testing-library/react": "^16.3.3",
+		"@testing-library/user-event": "^14.6.15",
 		"@types/node": "^26.6.5",
 		"@types/react": "^19.3.0",
 		"@types/react-dom": "^19.3.0",
@@ -47,13 +53,15 @@
 		"eslint-plugin-react-hooks": "^7.1.1",
 		"eslint-plugin-react-refresh": "^0.5.7",
 		"globals": "^17.13.0",
+		"jsdom": "^31.2.0",
 		"prettier": "^3.9.10",
 		"prettier-plugin-tailwindcss": "^0.8.1",
 		"rollup-plugin-visualizer": "^7.1.1",
 		"tailwind-merge": "^3.7.0",
 		"typescript": "5.9.3",
 		"typescript-eslint": "^8.71.1",
-		"vite": "^8.3.4"
+		"vite": "^8.3.4",
+		"vitest": "^5.1.2"
 	},
 	"packageManager": "pnpm@12.29.0",
 	"engines": {
