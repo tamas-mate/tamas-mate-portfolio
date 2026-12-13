@@ -13,8 +13,8 @@ const LanguageSwitcher = () => {
 	const [focusedByPointer, setFocusedByPointer] = useState(false);
 
 	return (
-		<div className="group flex-center dark:text-accent absolute top-1.5 right-12 gap-x-1 bg-transparent text-blue-300">
-			<SVGComponent className="dark:fill-accent size-6 fill-blue-300" {...icons["localization"]} />
+		<div className="group absolute top-1.5 right-12 flex-center gap-x-1 bg-transparent text-blue-300 dark:text-accent">
+			<SVGComponent className="size-6 fill-blue-300 dark:fill-accent" {...icons["localization"]} />
 			<label htmlFor="language-select" className="sr-only">
 				{t("a11y.language")}
 			</label>

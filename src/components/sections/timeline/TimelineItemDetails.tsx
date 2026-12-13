@@ -27,7 +27,7 @@ const TimelineItemDetails = ({ id, extraContentKey }: TimelineItemDetailsProps) 
 				onClick={() => setIsOpen((open) => !open)}
 				className="group flex cursor-pointer items-center justify-start gap-4 py-3 lg:py-0"
 			>
-				<span className="text-accent-strong dark:group-hover:text-accent dark:text-white">
+				<span className="text-accent-strong dark:text-white dark:group-hover:text-accent">
 					{t("main.timeline.details")}
 				</span>
 				<span
@@ -35,7 +35,7 @@ const TimelineItemDetails = ({ id, extraContentKey }: TimelineItemDetailsProps) 
 					className={cl("transition-transform duration-500 motion-reduce:transition-none", !isOpen && "-rotate-180")}
 				>
 					<SVGComponent
-						className="stroke-accent dark:group-hover:stroke-accent h-3 w-4.5 dark:stroke-white"
+						className="h-3 w-4.5 stroke-accent dark:stroke-white dark:group-hover:stroke-accent"
 						viewBox="0 0 18 12"
 					>
 						<path fill="none" strokeWidth="3" d="M2 10 L9 3 L16 10" />
@@ -58,7 +58,7 @@ const TimelineItemDetails = ({ id, extraContentKey }: TimelineItemDetailsProps) 
 						{items.map((item) => (
 							<li key={item} className="flex items-start gap-x-4 text-pretty">
 								<span className="-ml-1 flex h-lh items-center">
-									<SVGComponent className="fill-accent size-5 flex-none" viewBox="0 0 20 20">
+									<SVGComponent className="size-5 flex-none fill-accent" viewBox="0 0 20 20">
 										<circle cx="10" cy="10" r="5" />
 									</SVGComponent>
 								</span>

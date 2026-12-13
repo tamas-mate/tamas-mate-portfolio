@@ -11,7 +11,7 @@ const HamburgerButton = ({ isOpen, className, ...buttonProps }: HamburgerButtonP
 	const lineClassName = cl("dark:bg-accent", isOpen ? "bg-accent" : "bg-blue-300");
 
 	return (
-		<button type="button" className={cl("3xl:hidden hamburger block", isOpen && "open", className)} {...buttonProps}>
+		<button type="button" className={cl("hamburger block 3xl:hidden", isOpen && "open", className)} {...buttonProps}>
 			<span className={cl("hamburger-top", lineClassName)} />
 			<span className={cl("hamburger-middle", lineClassName)} />
 			<span className={cl("hamburger-bottom", lineClassName)} />

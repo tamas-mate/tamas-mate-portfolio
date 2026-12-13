@@ -30,8 +30,8 @@ const Header = ({ name, role, location, cta }: HeaderProps) => {
 	};
 
 	return (
-		<header className="bg-primary w-full max-w-260 sm:px-7.5 xl:px-0">
-			<div className="bg-secondary sm:border-border-gray flex flex-col items-center justify-between gap-y-36 rounded-b-sm sm:border-x sm:border-b sm:border-solid lg:gap-y-18">
+		<header className="w-full max-w-260 bg-primary sm:px-7.5 xl:px-0">
+			<div className="flex flex-col items-center justify-between gap-y-36 rounded-b-sm bg-secondary sm:border-x sm:border-b sm:border-solid sm:border-border-gray lg:gap-y-18">
 				<div className="relative h-87.5 w-full">
 					<img src={decideBackground()} alt="" fetchPriority="high" className="h-full w-full object-cover" />
 					<LanguageSwitcher />
@@ -42,7 +42,7 @@ const Header = ({ name, role, location, cta }: HeaderProps) => {
 						aria-expanded={isMenuOpen}
 						aria-controls="mobile-menu"
 						onClick={openMenu}
-						className="focus-ring-on-image absolute top-12 right-2.75"
+						className="absolute top-12 right-2.75 focus-ring-on-image"
 					/>
 					<div className="absolute inset-0 m-auto h-60 w-60 translate-y-42.5 transform overflow-hidden rounded-full border-6 border-solid border-white lg:top-auto lg:right-auto lg:-bottom-8.5 lg:left-12 lg:translate-y-0 lg:transform-none">
 						<img
@@ -59,19 +59,19 @@ const Header = ({ name, role, location, cta }: HeaderProps) => {
 						</h1>
 						<div className="flex flex-col justify-center gap-y-2 lg:flex-row lg:justify-start lg:gap-18">
 							<div className="flex flex-row items-center justify-center gap-x-3 lg:justify-start">
-								<SVGComponent className={"fill-accent size-4"} {...icons["work"]} />
+								<SVGComponent className={"size-4 fill-accent"} {...icons["work"]} />
 								<span>{t(role)}</span>
 							</div>
 							<div className="flex flex-row items-center justify-center gap-x-3 lg:justify-start">
-								<SVGComponent className={"fill-accent size-4"} {...icons["location"]} />
+								<SVGComponent className={"size-4 fill-accent"} {...icons["location"]} />
 								<span>{t(location)}</span>
 							</div>
 						</div>
 					</div>
-					<div className="border-border-gray flex justify-center border-t border-solid py-7.5 lg:self-end lg:border-none lg:py-0">
+					<div className="flex justify-center border-t border-solid border-border-gray py-7.5 lg:self-end lg:border-none lg:py-0">
 						<a
 							href="#contact"
-							className="bg-accent-strong text-on-accent hover:bg-accent-strong-hover rounded-full px-5 py-3 text-lg font-semibold uppercase transition-colors duration-300"
+							className="rounded-full bg-accent-strong px-5 py-3 text-lg font-semibold text-on-accent uppercase transition-colors duration-300 hover:bg-accent-strong-hover"
 						>
 							{t(cta)}
 						</a>

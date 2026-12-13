@@ -6,7 +6,7 @@ import { cl } from "@/utils/utils";
 const Panel = ({ className, ...props }: ComponentProps<"div">) => {
 	return (
 		<div
-			className={cl("bg-secondary border-border-gray rounded-sm border border-solid px-6 py-7.5 sm:px-12", className)}
+			className={cl("rounded-sm border border-solid border-border-gray bg-secondary px-6 py-7.5 sm:px-12", className)}
 			{...props}
 		/>
 	);

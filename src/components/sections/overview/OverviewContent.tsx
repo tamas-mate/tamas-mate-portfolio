@@ -11,12 +11,12 @@ const OverviewContent = ({ years, description }: OverviewContentProps) => {
 		<Panel className="relative overflow-hidden">
 			{/* Decorative watermark copy of the number: hidden so screen readers hear the value once. */}
 			<div aria-hidden="true" className="absolute top-0 left-0 h-full w-full">
-				<div className="text-watermark/10 dark:text-watermark absolute -top-18 -right-10 text-[12rem] font-bold">
+				<div className="absolute -top-18 -right-10 text-[12rem] font-bold text-watermark/10 dark:text-watermark">
 					{t(years)}
 				</div>
 			</div>
 			<div className="flex items-center text-xl uppercase">
-				<span className="text-accent mr-10 pb-3 text-8xl font-semibold">{t(years)}</span> <span>{t(description)}</span>
+				<span className="mr-10 pb-3 text-8xl font-semibold text-accent">{t(years)}</span> <span>{t(description)}</span>
 			</div>
 		</Panel>
 	);

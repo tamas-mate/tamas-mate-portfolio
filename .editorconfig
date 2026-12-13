@@ -7,10 +7,13 @@ charset = utf-8
 trim_trailing_whitespace = true
 insert_final_newline = true
 max_line_length = 120
-end_of_line = crlf
+end_of_line = lf
 
 [{*.css,*.json,*.d.ts,*.cjs,*.cts,*.mjs,*.mts}]
 indent_size = 4
 
 [*.html]
 trim_trailing_whitespace = false
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2

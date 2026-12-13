@@ -1,6 +1,6 @@
 # Tamás Máté Portfolio
 
-A fast, multi-language portfolio built with **Vite + React + Tailwind CSS (v4)**.  
+A fast, multi-language portfolio built with **Vite + React + Tailwind CSS (v4)**.\
 It showcases projects, skills, and contact options with a focus on **performance**, **accessibility**, and **clean UX/UI**.
 
 **Repo:** [https://github.com/tamas-mate/tamas-mate-portfolio](https://github.com/tamas-mate/tamas-mate-portfolio)
@@ -64,19 +64,23 @@ pnpm run preview
 
 ## ⚙️ Environment Variables
 
-Create a `.env.local` file in the project root (Vite reads VITE\_-prefixed vars):
+Copy the template and fill in the values:
 
 ```bash
-# Supabase (https://supabase.com/)
-VITE_SUPABASE_URL=<supabase_url>
-VITE_SUPABASE_PUBLISHABLE_KEY=<supabase_publishable_key>
-# Google reCAPTCHA (https://www.google.com/recaptcha/admin)
-VITE_RECAPTCHA_SITE_KEY=<reCAPTCHA_site_key>
-# EmailJS (https://www.emailjs.com/)
-VITE_EMAILJS_PUBLIC_KEY=<emailJS_public_key>
+cp .env.example .env.local
 ```
 
-💡 Never commit .env files! Use environment variables in your hosting platform.
+| Variables                                                                        | Used for                      | Where to get them                                                |
+| -------------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`                             | Loading the portfolio content | your [Supabase](https://supabase.com/) project's API settings    |
+| `VITE_RECAPTCHA_SITE_KEY`                                                        | Spam protection on the form   | [Google reCAPTCHA admin](https://www.google.com/recaptcha/admin) |
+| `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` | Sending contact form messages | the [EmailJS](https://www.emailjs.com/) dashboard                |
+
+Without them the site still runs and shows the content from `src/data/content.json`; only the contact form needs its keys.
+
+Vite only exposes `VITE_`-prefixed variables, and it builds them into the public JavaScript, so they are configuration, not secrets. Protection comes from each service's own settings (Supabase row-level security, the reCAPTCHA domain list).
+
+💡 Never commit `.env.local`. On Vercel, set the same variables in the project settings.
 
 ## 🚀 Deployment on Vercel
 

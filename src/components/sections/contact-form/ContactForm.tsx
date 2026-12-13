@@ -82,6 +82,16 @@ const ContactForm = () => {
 	// React Hook Form keeps isSubmitting true until this promise settles, so it is the single "pending" owner.
 	const onSubmit = async (data: ContactFormValues) => {
 		try {
+			const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+			const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+			const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+			if (!serviceId || !templateId || !publicKey) {
+				toast.error(t("contact_modal.validation.send_failed"));
+				console.error("Missing EmailJS configuration in environment variables.");
+				return;
+			}
+
 			const token = recaptcha.current ? await getRecaptchaToken(recaptcha.current) : null;
 
 			if (!token) {
@@ -94,8 +104,8 @@ const ContactForm = () => {
 
 			// EmailJS 5 resolves only for 2xx responses and rejects otherwise, so reaching the next line means "sent".
 			await emailjs.send(
-				"contact_service",
-				"contact_me",
+				serviceId,
+				templateId,
 				{
 					name: data.name,
 					email: data.email,
@@ -105,7 +115,7 @@ const ContactForm = () => {
 					"g-recaptcha-response": token,
 				},
 				{
-					publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+					publicKey,
 				},
 			);
 
@@ -135,7 +145,7 @@ const ContactForm = () => {
 					{/* onSubmit never rejects (it catches everything), so the returned promise can be ignored on purpose. */}
 					<form className="relative flex flex-col gap-y-4" onSubmit={(event) => void handleSubmit(onSubmit)(event)}>
 						<div className="flex flex-col gap-y-2">
-							<label htmlFor="name" className="text-accent text-xl font-bold">
+							<label htmlFor="name" className="text-xl font-bold text-accent">
 								{t("contact_modal.form.name")}
 							</label>
 							<input
@@ -155,7 +165,7 @@ const ContactForm = () => {
 							<FieldErrorMessage id="name-error" field="name" error={errors.name} t={t} />
 						</div>
 						<div className="flex flex-col gap-y-2">
-							<label htmlFor="email" className="text-accent text-xl font-bold">
+							<label htmlFor="email" className="text-xl font-bold text-accent">
 								{t("contact_modal.form.e_mail")}
 							</label>
 							<input
@@ -180,7 +190,7 @@ const ContactForm = () => {
 							<FieldErrorMessage id="email-error" field="email" error={errors.email} t={t} />
 						</div>
 						<div className="flex flex-col gap-y-2">
-							<label htmlFor="subject" className="text-accent text-xl font-bold">
+							<label htmlFor="subject" className="text-xl font-bold text-accent">
 								{t("contact_modal.form.subject")}
 							</label>
 							<input
@@ -200,7 +210,7 @@ const ContactForm = () => {
 							<FieldErrorMessage id="subject-error" field="subject" error={errors.subject} t={t} />
 						</div>
 						<div className="flex flex-col gap-y-2">
-							<label htmlFor="message" className="text-accent text-xl font-bold">
+							<label htmlFor="message" className="text-xl font-bold text-accent">
 								{t("contact_modal.form.message")}
 							</label>
 							<textarea
@@ -215,7 +225,7 @@ const ContactForm = () => {
 									},
 								})}
 								id="message"
-								className="input resize-y"
+								className="resize-y input"
 								autoComplete="off"
 								placeholder={t("contact_modal.form.message_placeholder")}
 								rows={4}
@@ -243,9 +253,9 @@ const ContactForm = () => {
 							<button
 								type="submit"
 								disabled={isSubmitting}
-								className="group flex-center bg-accent-strong hover:bg-accent-strong-hover w-full rounded-full px-4 py-2 hover:cursor-pointer disabled:cursor-not-allowed md:w-1/3"
+								className="group flex-center w-full rounded-full bg-accent-strong px-4 py-2 hover:cursor-pointer hover:bg-accent-strong-hover disabled:cursor-not-allowed md:w-1/3"
 							>
-								<span className="text-on-accent text-lg leading-10 font-bold">
+								<span className="text-lg leading-10 font-bold text-on-accent">
 									{isSubmitting ? t("contact_modal.button.sending") : t("contact_modal.button.send")}
 								</span>
 							</button>

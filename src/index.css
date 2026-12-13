@@ -48,7 +48,7 @@
 	}
 
 	body {
-		@apply text-text-primary bg-primary font-sans;
+		@apply bg-primary font-sans text-text-primary;
 	}
 
 	/* One visible focus indicator for every keyboard-focused control. */
@@ -142,15 +142,15 @@
 	}
 
 	.history-wrapper {
-		@apply lg:before:bg-border-gray dark:lg:before:bg-gray/35 relative flex w-full flex-col items-center gap-y-12 lg:before:absolute lg:before:top-0 lg:before:bottom-0 lg:before:left-1/2 lg:before:w-1;
+		@apply relative flex w-full flex-col items-center gap-y-12 lg:before:absolute lg:before:top-0 lg:before:bottom-0 lg:before:left-1/2 lg:before:w-1 lg:before:bg-border-gray dark:lg:before:bg-gray/35;
 	}
 
 	.history-row-wrapper {
-		@apply before:bg-accent relative flex w-full justify-center before:absolute before:top-full before:left-1/2 before:h-full before:w-1 last:before:content-none lg:before:content-none lg:odd:justify-start lg:even:justify-end;
+		@apply relative flex w-full justify-center before:absolute before:top-full before:left-1/2 before:h-full before:w-1 before:bg-accent last:before:content-none lg:before:content-none lg:odd:justify-start lg:even:justify-end;
 	}
 
 	.history-row-item {
-		@apply bg-primary dark:bg-surface-muted dark:group-hover:bg-primary group-hover:bg-light-blue flex w-87.5 items-start justify-start gap-10 rounded-sm py-5 pl-10;
+		@apply flex w-87.5 items-start justify-start gap-10 rounded-sm bg-primary py-5 pl-10 group-hover:bg-light-blue dark:bg-surface-muted dark:group-hover:bg-primary;
 	}
 }
 
@@ -159,7 +159,7 @@
 }
 
 @utility input {
-	@apply border-muted border bg-white px-2 py-3 text-black placeholder:text-gray-500;
+	@apply border border-muted bg-white px-2 py-3 text-black placeholder:text-gray-500;
 }
 
 /* Two-tone ring for controls drawn on the header photo: visible on any image color. */

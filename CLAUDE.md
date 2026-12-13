@@ -8,10 +8,6 @@
 - **Key dependencies**: TanStack Query, Supabase, Swiper, i18next
 - **Package manager**: pnpm (version pinned in `package.json`)
 
-## Build approach
-
-<TBD, set by /scope>
-
 ## Commands
 
 ```bash
@@ -24,11 +20,29 @@ pnpm dev
 # Build for production
 pnpm build
 
+# Preview the production build
+pnpm preview
+
+# Inspect the production bundle (writes stats.html, git-ignored)
+pnpm analyze
+
 # Check lint rules
 pnpm lint
+
+# Format files (writes changes)
+pnpm pretty
+
+# Check formatting without writing
+pnpm format:check
+
+# Run the tests once
+pnpm test:run
+
+# Run the tests in watch mode
+pnpm test
 ```
 
-There is no test script in `package.json` yet.
+CI (`.github/workflows/ci.yml`) runs `lint`, `format:check`, `build` and `test:run` on every push, and `main` requires it to pass. Tests live next to the code as `*.test.ts(x)`. Mock outside services (EmailJS, reCAPTCHA); never send real email from tests.
 
 ## Rules
 

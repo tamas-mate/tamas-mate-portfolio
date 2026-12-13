@@ -15,7 +15,7 @@ const ProjectItem = ({ title, description, images, technologies, status }: Proje
 		<div className="flex flex-col gap-y-4">
 			{imageUrls.length > 0 && (
 				<Suspense
-					fallback={<div className="bg-surface-muted h-80 w-full rounded-md motion-safe:animate-pulse lg:h-160" />}
+					fallback={<div className="h-80 w-full rounded-md bg-surface-muted motion-safe:animate-pulse lg:h-160" />}
 				>
 					<ProjectCarousel images={imageUrls} title={titleTxt} />
 				</Suspense>
@@ -24,7 +24,7 @@ const ProjectItem = ({ title, description, images, technologies, status }: Proje
 			<p className="text-pretty">{t(description)}</p>
 			<ul className="flex flex-wrap gap-4">
 				{technologies.map((tech) => (
-					<li key={tech} className="bg-accent rounded-full px-3 py-1 text-black">
+					<li key={tech} className="rounded-full bg-accent px-3 py-1 text-black">
 						{tech}
 					</li>
 				))}

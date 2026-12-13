@@ -6,7 +6,7 @@ const LoadingSpinner = () => {
 	return (
 		<div className="flex-center h-dvh flex-col gap-4" role="status">
 			<div
-				className="border-accent h-20 w-20 rounded-full border-t-4 border-b-4 motion-safe:animate-spin"
+				className="h-20 w-20 rounded-full border-t-4 border-b-4 border-accent motion-safe:animate-spin"
 				aria-hidden="true"
 			></div>
 			<p>{t("loading")}</p>

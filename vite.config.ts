@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
@@ -18,5 +19,9 @@ export default defineConfig({
 	].filter(Boolean),
 	resolve: {
 		alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+	},
+	test: {
+		environment: "jsdom",
+		setupFiles: ["./src/test/setup.ts"],
 	},
 });
