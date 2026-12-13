@@ -9,7 +9,8 @@
 		"analyze": "cross-env ANALYZE=true vite build",
 		"lint": "eslint .",
 		"preview": "vite preview --host",
-		"pretty": "prettier --write \"./**/*.{js,ts,jsx,tsx,css,json,cjs,cts,mjs,mts,vue,astro}\""
+		"pretty": "prettier --write \"./**/*.{js,ts,jsx,tsx,css,json,cjs,cts,mjs,mts,vue,astro}\"",
+		"format:check": "prettier --check \"./**/*.{js,ts,jsx,tsx,css,json,cjs,cts,mjs,mts}\""
 	},
 	"dependencies": {
 		"@emailjs/browser": "^5.0.3",
