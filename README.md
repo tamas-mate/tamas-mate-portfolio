@@ -38,8 +38,8 @@ It showcases projects, skills, and contact options with a focus on **performance
 
 ### Prerequisites
 
-- Node 18+ (LTS recommended)
-- A package manager (pnpm recommended, npm, yarn)
+- Node `^22.18.0 || ^24.11.0 || ^26.0.0` (Node 26 LTS recommended; see `.nvmrc`)
+- pnpm (version pinned in `package.json` → `packageManager`)
 
 ### Install
 
