@@ -23,9 +23,9 @@ const ThemeSwitcher = () => {
 			type="button"
 			aria-label={t(`a11y.theme_cycle.${theme}`)}
 			onClick={() => setTheme(NEXT_THEME[theme])}
-			className="focus-ring-on-image hover:bg-theme-switcher-bg/50 absolute top-0 right-0 rounded-lg p-2.5 text-sm hover:cursor-pointer"
+			className="absolute top-0 right-0 rounded-lg p-2.5 text-sm focus-ring-on-image hover:cursor-pointer hover:bg-theme-switcher-bg/50"
 		>
-			<SVGComponent className="fill-accent h-5 w-5" {...icons[THEME_ICON[theme]]} />
+			<SVGComponent className="h-5 w-5 fill-accent" {...icons[THEME_ICON[theme]]} />
 		</button>
 	);
 };

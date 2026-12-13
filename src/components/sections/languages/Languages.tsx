@@ -14,11 +14,11 @@ const Languages = ({ languages }: LanguagesProps) => {
 	return (
 		<PortfolioSection id="languages" title={t("main.sections.languages")} iconName="languages">
 			<Panel>
-				<ul className="xsl:flex-row xsl:gap-y-0 flex flex-col gap-y-6">
+				<ul className="flex flex-col gap-y-6 xsl:flex-row xsl:gap-y-0">
 					{languageList.map((language) => (
-						<li key={language} className="xsl:w-1/3 flex w-full items-center justify-start gap-2">
+						<li key={language} className="flex w-full items-center justify-start gap-2 xsl:w-1/3">
 							<span className="flex h-lh items-center">
-								<SVGComponent className="stroke-accent size-5 flex-none" viewBox="0 0 20 20">
+								<SVGComponent className="size-5 flex-none stroke-accent" viewBox="0 0 20 20">
 									<circle cx="10" cy="10" r="5" fill="none" strokeWidth="5" />
 								</SVGComponent>
 							</span>

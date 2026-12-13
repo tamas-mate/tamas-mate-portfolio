@@ -25,7 +25,7 @@ const App = () => {
 		<div className="flex w-full flex-col items-center gap-y-15">
 			<a
 				href="#main-content"
-				className="bg-secondary sr-only z-50 rounded-sm px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:px-4 focus:py-2"
+				className="sr-only z-50 rounded-sm bg-secondary px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:px-4 focus:py-2"
 			>
 				{t("a11y.skip_to_content")}
 			</a>

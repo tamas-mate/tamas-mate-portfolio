@@ -19,8 +19,8 @@ const HistoryRow = ({ index, item }: HistoryRowProps) => {
 			>
 				{/* A real link: reachable with Tab, announced as a link, works with middle-click and the URL. */}
 				<a href={`#${item.sectionId}`} className="history-row-item">
-					<div className="bg-light-blue dark:bg-primary/50 dark:group-hover:bg-surface-muted group-hover:bg-primary mt-1.5 rounded-sm p-3">
-						<SVGComponent className={"fill-accent size-6"} {...icons[item.icon]} />
+					<div className="mt-1.5 rounded-sm bg-light-blue p-3 group-hover:bg-primary dark:bg-primary/50 dark:group-hover:bg-surface-muted">
+						<SVGComponent className={"size-6 fill-accent"} {...icons[item.icon]} />
 					</div>
 					<div className="flex flex-col gap-y-2">
 						<p className="text-base font-bold">{t(item.shortTitle ?? item.title)}</p>
@@ -32,7 +32,7 @@ const HistoryRow = ({ index, item }: HistoryRowProps) => {
 				<div
 					aria-hidden="true"
 					className={cl(
-						"bg-border-gray dark:bg-gray group-hover:bg-accent absolute top-[calc(50%-0.5rem)] hidden size-4 rounded-full duration-300 lg:block",
+						"absolute top-[calc(50%-0.5rem)] hidden size-4 rounded-full bg-border-gray duration-300 group-hover:bg-accent lg:block dark:bg-gray",
 						index % 2 === 0 ? "-right-2.5" : "-left-1.5",
 					)}
 				></div>

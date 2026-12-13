@@ -14,7 +14,7 @@ const Skills = ({ skills }: SkillsProps) => {
 	return (
 		<PortfolioSection id="skills" title={t("main.sections.skills")} iconName="skills">
 			<Panel>
-				<ul className="xsl:grid-cols-2 grid grid-cols-1 gap-4 lg:grid-cols-3">
+				<ul className="grid grid-cols-1 gap-4 xsl:grid-cols-2 lg:grid-cols-3">
 					{skillList.map((skill) => {
 						return <Skill key={skill} skill={skill} />;
 					})}

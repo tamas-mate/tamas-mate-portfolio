@@ -46,7 +46,7 @@ const MobileMenu = ({ navItems }: SideNavProps) => {
 				// A click on the ::backdrop is reported on the <dialog> itself.
 				if (event.target === event.currentTarget) closeMenu();
 			}}
-			className="bg-secondary text-text-primary m-0 h-dvh max-h-none w-full max-w-none border-none p-0 backdrop:bg-[#f3f5f7]/30 backdrop:backdrop-blur-sm md:w-1/3 dark:backdrop:bg-[#121212]/50"
+			className="m-0 h-dvh max-h-none w-full max-w-none border-none bg-secondary p-0 text-text-primary backdrop:bg-[#f3f5f7]/30 backdrop:backdrop-blur-sm md:w-1/3 dark:backdrop:bg-[#121212]/50"
 		>
 			<nav aria-label={t("a11y.section_navigation")} className="relative flex h-full pt-5.5 pl-8">
 				<ScrollSpy activeClass="text-accent-strong" onClickEach={scrollToSection}>
@@ -55,7 +55,7 @@ const MobileMenu = ({ navItems }: SideNavProps) => {
 							<li key={item.href} className="pl-0.5">
 								<a
 									href={item.href}
-									className="hover:text-accent-strong uppercase hover:underline hover:underline-offset-4"
+									className="uppercase hover:text-accent-strong hover:underline hover:underline-offset-4"
 									onClick={handleLinkClick}
 								>
 									{t(item.label)}
