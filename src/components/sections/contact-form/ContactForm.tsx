@@ -91,11 +91,20 @@ const ContactForm = () => {
 
 			// Loaded on send, not at startup: emailjs reads localStorage when it loads, which throws when site data is blocked.
 			const { default: emailjs } = await import("@emailjs/browser");
+			const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+			const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+			const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+			if (!serviceId || !templateId || !publicKey) {
+				toast.error(t("contact_modal.validation.send_failed"));
+				console.error("Missing EmailJS configuration in environment variables.");
+				return;
+			}
 
 			// EmailJS 5 resolves only for 2xx responses and rejects otherwise, so reaching the next line means "sent".
 			await emailjs.send(
-				"contact_service",
-				"contact_me",
+				serviceId,
+				templateId,
 				{
 					name: data.name,
 					email: data.email,
@@ -105,7 +114,7 @@ const ContactForm = () => {
 					"g-recaptcha-response": token,
 				},
 				{
-					publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+					publicKey: publicKey,
 				},
 			);
 
