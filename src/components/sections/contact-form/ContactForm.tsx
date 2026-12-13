@@ -82,15 +82,6 @@ const ContactForm = () => {
 	// React Hook Form keeps isSubmitting true until this promise settles, so it is the single "pending" owner.
 	const onSubmit = async (data: ContactFormValues) => {
 		try {
-			const token = recaptcha.current ? await getRecaptchaToken(recaptcha.current) : null;
-
-			if (!token) {
-				toast.error(t("contact_modal.validation.recaptcha_failed"));
-				return;
-			}
-
-			// Loaded on send, not at startup: emailjs reads localStorage when it loads, which throws when site data is blocked.
-			const { default: emailjs } = await import("@emailjs/browser");
 			const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 			const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 			const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
@@ -100,6 +91,16 @@ const ContactForm = () => {
 				console.error("Missing EmailJS configuration in environment variables.");
 				return;
 			}
+
+			const token = recaptcha.current ? await getRecaptchaToken(recaptcha.current) : null;
+
+			if (!token) {
+				toast.error(t("contact_modal.validation.recaptcha_failed"));
+				return;
+			}
+
+			// Loaded on send, not at startup: emailjs reads localStorage when it loads, which throws when site data is blocked.
+			const { default: emailjs } = await import("@emailjs/browser");
 
 			// EmailJS 5 resolves only for 2xx responses and rejects otherwise, so reaching the next line means "sent".
 			await emailjs.send(
@@ -114,7 +115,7 @@ const ContactForm = () => {
 					"g-recaptcha-response": token,
 				},
 				{
-					publicKey: publicKey,
+					publicKey,
 				},
 			);
 

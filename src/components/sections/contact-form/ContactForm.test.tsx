@@ -57,6 +57,7 @@ describe("ContactForm", () => {
 		);
 		// Without a site key the form renders no reCAPTCHA (as in CI, which has no .env.local).
 		vi.stubEnv("VITE_RECAPTCHA_SITE_KEY", "test-site-key");
+		vi.stubEnv("VITE_EMAILJS_PUBLIC_KEY", "test-public-key");
 		vi.stubEnv("VITE_EMAILJS_SERVICE_ID", "test-service");
 		vi.stubEnv("VITE_EMAILJS_TEMPLATE_ID", "test-template");
 		executeAsync.mockResolvedValue("test-token");
@@ -114,6 +115,20 @@ describe("ContactForm", () => {
 		await submit(user);
 
 		await waitFor(() => expect(toast.error).toHaveBeenCalledWith("contact_modal.validation.recaptcha_failed"));
+		expect(send).not.toHaveBeenCalled();
+	});
+
+	it("does not ask for reCAPTCHA or send when EmailJS is not configured", async () => {
+		vi.stubEnv("VITE_EMAILJS_SERVICE_ID", "");
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		const user = userEvent.setup();
+		render(<ContactForm />);
+
+		await fillValidForm(user);
+		await submit(user);
+
+		await waitFor(() => expect(toast.error).toHaveBeenCalledWith("contact_modal.validation.send_failed"));
+		expect(executeAsync).not.toHaveBeenCalled();
 		expect(send).not.toHaveBeenCalled();
 	});
 
