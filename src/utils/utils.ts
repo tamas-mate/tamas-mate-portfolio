@@ -2,30 +2,41 @@ import clsx, { type ClassValue } from "clsx";
 import { Bounce, type ToastContainerProps } from "react-toastify";
 import { twMerge } from "tailwind-merge";
 
-import macweb1 from "../assets/images/macweb1.png";
-import macweb2 from "../assets/images/macweb2.png";
-import volt1 from "../assets/images/volt1.png";
-import volt2 from "../assets/images/volt2.png";
-import volt3 from "../assets/images/volt3.png";
-import volt4 from "../assets/images/volt4.png";
+import macweb1 from "@/assets/images/macweb1.png";
+import macweb2 from "@/assets/images/macweb2.png";
+import volt1 from "@/assets/images/volt1.png";
+import volt2 from "@/assets/images/volt2.png";
+import volt3 from "@/assets/images/volt3.png";
+import volt4 from "@/assets/images/volt4.png";
 
-export const imageMap: Record<string, string> = {
+// `satisfies` checks the shape but keeps the literal keys, so ImageKey is "macweb1.png" | ... | "volt4.png".
+export const imageMap = {
 	"macweb1.png": macweb1,
 	"macweb2.png": macweb2,
 	"volt1.png": volt1,
 	"volt2.png": volt2,
 	"volt3.png": volt3,
 	"volt4.png": volt4,
-} as const;
+} satisfies Record<string, string>;
 
 export type ImageKey = keyof typeof imageMap;
+
+export const isImageKey = (name: string): name is ImageKey => Object.hasOwn(imageMap, name);
+
+/** Turns stored image names into bundled URLs. Unknown names are skipped and reported, never rendered broken. */
+export const resolveImages = (names: string[]) => {
+	const unknown = names.filter((name) => !isImageKey(name));
+
+	if (unknown.length > 0) console.warn("Skipping unknown project images:", unknown);
+
+	return names.filter(isImageKey).map((name) => imageMap[name]);
+};
 
 export function cl(...classes: ClassValue[]) {
 	return twMerge(clsx(...classes));
 }
 
 export const toastContainerConfig: ToastContainerProps = {
-	["aria-label"]: "Form Notification",
 	position: "bottom-center",
 	autoClose: 5000,
 	hideProgressBar: false,
@@ -61,69 +72,5 @@ export const INPUTLIMITS = {
 
 export const collapseTrim = (value: unknown) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim() : value);
 
-// Function that initializes a MutationObserver for the captcha
-export const initObserver = () => {
-	// Find the captcha window by first getting a list of iFrames.
-	// After that we find the correct iFrame based on the src attribute
-	// The actualy DIV that hides it, is a grandparent. So we get the
-	// parentNode prop 2 times.
-	const recaptchaWindow = [...document.getElementsByTagName("iframe")]?.find((x) =>
-		x.src.includes("google.com/recaptcha/api2/bframe"),
-	)?.parentNode?.parentNode as HTMLDivElement;
-
-	// Make sure it is defined (it was found in the doc) before we add the observer
-	if (recaptchaWindow) {
-		new MutationObserver(() => {
-			// ReCaptcha changes these 3 props when going invisible.
-			// To solve this, we put an observer on the attributes and
-			// check if one of these 3 properties changed from their
-			// initial value.
-			if (
-				recaptchaWindow.style.visibility !== "visible" ||
-				recaptchaWindow.style.opacity !== "1" ||
-				recaptchaWindow.style.top !== "10px"
-			) {
-				console.info("restoring ReCaptcha visibility");
-				// If changed, put back on default values.
-				recaptchaWindow.style.opacity = "1";
-				recaptchaWindow.style.visibility = "visible";
-				recaptchaWindow.style.top = "10px";
-			}
-		}).observe(recaptchaWindow, {
-			attributeFilter: ["style"],
-		});
-	}
-};
-
-export const setupFocusTrap = (node: HTMLElement, selectors: string, callback: () => void) => {
-	const focusableElements = Array.from(node.querySelectorAll<HTMLElement>(selectors));
-
-	const first = focusableElements[0];
-	const last = focusableElements[focusableElements.length - 1];
-
-	first.focus();
-
-	const keyDownHandlerFn = (event: KeyboardEvent) => {
-		if (event.key === "Escape") {
-			event.preventDefault();
-			callback();
-			return;
-		}
-
-		if (event.key !== "Tab") return;
-
-		if (event.shiftKey) {
-			if (document.activeElement === first) {
-				event.preventDefault();
-				last.focus();
-			}
-		} else {
-			if (document.activeElement === last) {
-				event.preventDefault();
-				first.focus();
-			}
-		}
-	};
-
-	return keyDownHandlerFn;
-};
+/** For the message: trims the ends only, so line breaks and paragraphs survive. */
+export const trimEnds = (value: unknown) => (typeof value === "string" ? value.trim() : value);

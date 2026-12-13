@@ -1,5 +1,6 @@
 {
 	"page_title": "Tamás Máté Portofoliu",
+	"loading": "Se încarcă portofoliul…",
 	"contact_modal": {
 		"form": {
 			"name": "Nume",
@@ -12,21 +13,20 @@
 			"recaptcha": "Completează reCAPTCHA"
 		},
 		"validation": {
-			"check_inputs": "Vă rugăm să verificați datele introduse!",
 			"recaptcha_failed": "Verificarea reCAPTCHA a eșuat!",
 			"success": "Mesajul a fost trimis cu succes!",
 			"send_failed": "Trimiterea mesajului a eșuat!",
 			"name_required": "Numele este obligatoriu!",
-			"name_max": "Numele trebuie să aibă mai puțin de {{value}} caractere!",
+			"name_max": "Numele poate avea cel mult {{value}} de caractere!",
 			"e_mail_required": "E-mailul este obligatoriu!",
 			"e_mail_invalid": "Format de email invalid!",
 			"e_mail_min": "E-mailul trebuie să aibă cel puțin {{value}} caractere!",
-			"e_mail_max": "E-mailul trebuie să aibă mai puțin de {{value}} caractere!",
+			"e_mail_max": "E-mailul poate avea cel mult {{value}} de caractere!",
 			"subject_required": "Subiectul este obligatoriu!",
-			"subject_max": "Subiectul trebuie să aibă mai puțin de {{value}} caractere!",
+			"subject_max": "Subiectul poate avea cel mult {{value}} de caractere!",
 			"message_required": "Mesajul este obligatoriu!",
 			"message_min": "Mesajul trebuie să aibă cel puțin {{value}} caractere!",
-			"message_max": "Mesajul trebuie să aibă mai puțin de {{value}} caractere!"
+			"message_max": "Mesajul poate avea cel mult {{value}} de caractere!"
 		},
 		"button": {
 			"send": "Trimite",
@@ -49,7 +49,8 @@
 			"skills": "Competențe",
 			"languages": "Limbi",
 			"quote": "Citat",
-			"timeline": "Cronologie"
+			"timeline": "Cronologie",
+			"contact": "Hai să vorbim!"
 		},
 		"summary": "Dezvoltator React și React Native cu expertiză în creștere în TypeScript și Tailwind CSS. Sunt pasionat de crearea de aplicații web și mobile centrate pe utilizator, care sunt simple, intuitive și plăcute de folosit. Apreciez scrierea unui cod curat și ușor de întreținut și sunt mereu dornic să explorez noi instrumente și bune practici care îmbunătățesc atât experiența dezvoltatorilor, cât și calitatea produsului. Dincolo de partea tehnică, îmi place să lucrez în medii colaborative unde împărtășirea cunoștințelor și rezolvarea problemelor fac parte din cultură. Obiectivul meu este să contribui la proiecte valoroase în timp ce evoluez continuu ca dezvoltator.",
 		"projects": {
@@ -108,12 +109,15 @@
 				"college": {
 					"title": "Licență (BSc) - Informatică Economică",
 					"subTitle": "Universitatea Sapientia",
-					"location": "Miercurea Ciuc, România"
+					"location": "Miercurea Ciuc, România",
+					"shortTitle": "Licență (BSc)",
+					"shortSubTitle": "Sapientia"
 				},
 				"school": {
 					"title": "Diplomă de absolvire - specializare matematică-informatică cu studiul bilingv a limbii engleze",
 					"subTitle": "Colegiul Național Székely Mikó",
-					"location": "Sfântu Gheorghe, România"
+					"location": "Sfântu Gheorghe, România",
+					"shortTitle": "Diplomă de absolvire"
 				}
 			}
 		},
@@ -135,15 +139,39 @@
 		"languages": ["Maghiară", "Engleză", "Română"],
 		"quote": {
 			"text": "Fiecare problemă este un dar — fără probleme nu am crește."
-		},
-		"history": {
-			"bachelor_keyword": "Licență",
-			"bachelor_short": "Licență (BSc)",
-			"graduation_keyword": "Diplomă de",
-			"graduation_short": "Diplomă de absolvire"
 		}
 	},
 	"footer": {
 		"copyright": "Toate drepturile rezervate"
+	},
+	"a11y": {
+		"skip_to_content": "Salt la conținutul principal",
+		"menu": "Meniu",
+		"open_navigation": "Deschide meniul de navigare",
+		"close_navigation": "Închide meniul de navigare",
+		"section_navigation": "Navigare între secțiuni",
+		"language": "Limbă",
+		"theme_cycle": {
+			"system": "Temă: sistem. Comută la tema luminoasă",
+			"light": "Temă: luminoasă. Comută la tema întunecată",
+			"dark": "Temă: întunecată. Comută la tema sistemului"
+		},
+		"back_to_top": "Înapoi sus",
+		"portrait": "Portretul lui {{name}}",
+		"linkedin": "Profil LinkedIn (se deschide într-o filă nouă)",
+		"github": "Profil GitHub (se deschide într-o filă nouă)",
+		"notifications": "Notificări",
+		"carousel": "carusel",
+		"slide": "diapozitiv",
+		"projects": {
+			"go_to": "Mergi la proiectul {{index}}",
+			"slide_label": "Proiectul {{index}} din {{slidesLength}}"
+		},
+		"gallery": {
+			"previous": "Captura de ecran anterioară",
+			"next": "Captura de ecran următoare",
+			"slide_label": "Captura de ecran {{index}} din {{slidesLength}}",
+			"image": "{{title}}, captura de ecran {{index}}"
+		}
 	}
 }

@@ -1,42 +1,41 @@
 import { useTranslation } from "react-i18next";
 
+import Panel from "@/components/ui/Panel";
 import SVGComponent from "../../ui/SVGComponent";
 import TimelineItemDetails from "./TimelineItemDetails";
 
-import type { TimelineItemProps } from "@/types";
+import icons from "@/assets/icons/data.json";
+import type { TimelineEntry } from "@/types";
 import { cl } from "@/utils/utils";
-import icons from "../../../assets/icons/data.json";
 
-const TimelineItem = ({
-	iconName,
-	title,
-	subTitle,
-	location,
-	date,
-	extra_content: extraContent,
-}: TimelineItemProps) => {
+const TimelineItem = ({ id, icon, title, subTitle, location, date, extra_content: extraContentKey }: TimelineEntry) => {
 	const { t } = useTranslation();
 
 	return (
-		<div className="bg-secondary border-border-gray flex items-start gap-2 rounded-sm border border-solid px-12 py-7.5">
-			<div className="flex items-start justify-around gap-10">
-				<div className={`bg-light-blue dark:bg-lighter-dark3 mt-1.5 rounded-sm p-3`}>
-					<SVGComponent className={"fill-accent size-6"} {...icons[iconName as keyof typeof icons]} />
+		<li>
+			<Panel
+				className={cl(
+					"grid grid-cols-[auto_1fr] items-start gap-x-10",
+					extraContentKey && "lg:grid-cols-[auto_12.5rem_1fr]",
+				)}
+			>
+				<div className="bg-surface-muted mt-1.5 rounded-sm p-3">
+					<SVGComponent className="fill-accent size-6" {...icons[icon]} />
 				</div>
-				<div className={cl("flex flex-col gap-y-2", extraContent && "lg:w-50")}>
-					<p className="text-base font-bold">{t(title)}</p>
+				<div className="flex flex-col gap-y-2">
+					<h3 className="text-base font-bold">{t(title)}</h3>
 					<span>{t(subTitle)}</span>
 					<span>{t(location)}</span>
-					<span className="text-gray">{date}</span>
-					<div className="lg:hidden">
-						{extraContent && <TimelineItemDetails extraContent={extraContent as string[]} />}
+					<span className="text-muted">{date}</span>
+				</div>
+				{/* One disclosure, placed by the grid: below the text on small screens, its own column from lg. */}
+				{extraContentKey && (
+					<div className="col-start-2 lg:col-start-3 lg:row-start-1">
+						<TimelineItemDetails id={`${id}-details`} extraContentKey={extraContentKey} />
 					</div>
-				</div>
-				<div className="hidden lg:block">
-					{extraContent && <TimelineItemDetails extraContent={extraContent as string[]} />}
-				</div>
-			</div>
-		</div>
+				)}
+			</Panel>
+		</li>
 	);
 };
 

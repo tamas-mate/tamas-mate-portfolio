@@ -11,9 +11,12 @@ node_modules
 dist
 dist-ssr
 *.local
-*.env
+.env
+.env.*
+!.env.example
 stats.html
 stats-*.html
+.playwright-mcp/
 
 # Editor directories and files
 .vscode/*
@@ -25,3 +28,4 @@ stats-*.html
 *.njsproj
 *.sln
 *.sw?
+docs/reviews/**/*

@@ -1,41 +1,27 @@
 import { useTranslation } from "react-i18next";
 
-import SectionTitle from "../../ui/SectionTitle";
+import Panel from "@/components/ui/Panel";
+import PortfolioSection from "@/components/ui/PortfolioSection";
 import HistoryRow from "./HistoryRow";
+
+import { toHistoryItems } from "./historyItems";
 
 import type { HistoryProps } from "@/types";
 
-const normalizeTimeline = (timeline: HistoryProps["timeline"]) => {
-	return Object.values(timeline).flatMap((section) =>
-		section.map((rawItem) => {
-			const isWork = "extra_content" in rawItem;
-			const sectionId = isWork ? "work_history" : "education";
-
-			return {
-				title: rawItem.title,
-				subTitle: rawItem.subTitle,
-				location: rawItem.location,
-				date: rawItem.date,
-				icon: rawItem.icon,
-				sectionId,
-			};
-		}),
-	);
-};
-
-const History = ({ timeline, onClick }: HistoryProps) => {
+const History = ({ timeline }: HistoryProps) => {
 	const { t } = useTranslation();
-	const timelineItems = normalizeTimeline(timeline);
+	const items = toHistoryItems(timeline);
 
 	return (
-		<section id="timeline" className="flex flex-col gap-y-7.5">
-			<SectionTitle title={t("main.sections.timeline")} iconName={"timeline"} stroke />
-			<div className="history-wrapper">
-				{timelineItems.map((item, index) => (
-					<HistoryRow key={index} index={index} item={item} onClick={onClick} />
-				))}
-			</div>
-		</section>
+		<PortfolioSection id="timeline" title={t("main.sections.timeline")} iconName="timeline" stroke>
+			<Panel>
+				<ol className="history-wrapper">
+					{items.map((item, index) => (
+						<HistoryRow key={item.id} index={index} item={item} />
+					))}
+				</ol>
+			</Panel>
+		</PortfolioSection>
 	);
 };
 

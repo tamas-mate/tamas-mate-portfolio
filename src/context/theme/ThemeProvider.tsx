@@ -4,16 +4,26 @@ import { ThemeContext } from "./theme-context";
 
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import type { ChildrenProvider, Theme } from "@/types";
+import { readStorage, writeStorage } from "@/utils/storage";
 
 const STORAGE_KEY = "theme";
+const THEMES: readonly Theme[] = ["light", "dark", "system"];
+
+const isTheme = (value: string | null): value is Theme => THEMES.some((theme) => theme === value);
+
+const readStoredTheme = (): Theme => {
+	const stored = readStorage(STORAGE_KEY);
+
+	return isTheme(stored) ? stored : "system";
+};
 
 const ThemeProvider = ({ children }: ChildrenProvider) => {
-	const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(STORAGE_KEY) as Theme) || "system");
+	const [theme, setTheme] = useState<Theme>(readStoredTheme);
 	const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
 	const isDark = theme === "dark" || (theme === "system" && prefersDark);
 
 	useEffect(() => {
-		localStorage.setItem(STORAGE_KEY, theme);
+		writeStorage(STORAGE_KEY, theme);
 	}, [theme]);
 
 	useEffect(() => {

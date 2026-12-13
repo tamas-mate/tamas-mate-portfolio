@@ -1,5 +1,6 @@
 {
 	"page_title": "Tamás Máté Portfolio",
+	"loading": "Loading portfolio…",
 	"contact_modal": {
 		"form": {
 			"name": "Name",
@@ -12,21 +13,20 @@
 			"recaptcha": "Complete the reCAPTCHA"
 		},
 		"validation": {
-			"check_inputs": "Please check your inputs!",
 			"recaptcha_failed": "Failed to verify reCAPTCHA!",
 			"success": "Message sent successfully!",
 			"send_failed": "Failed to send the message!",
 			"name_required": "Name is required!",
-			"name_max": "Name must be less than {{value}} characters!",
+			"name_max": "Name must be at most {{value}} characters!",
 			"e_mail_required": "E-mail is required!",
 			"e_mail_invalid": "Invalid email format!",
 			"e_mail_min": "E-mail must be at least {{value}} characters!",
-			"e_mail_max": "E-mail must be less than {{value}} characters!",
+			"e_mail_max": "E-mail must be at most {{value}} characters!",
 			"subject_required": "Subject is required!",
-			"subject_max": "Subject must be less than {{value}} characters!",
+			"subject_max": "Subject must be at most {{value}} characters!",
 			"message_required": "Message is required!",
 			"message_min": "Message must be at least {{value}} characters!",
-			"message_max": "Message must be less than {{value}} characters!"
+			"message_max": "Message must be at most {{value}} characters!"
 		},
 		"button": {
 			"send": "Send",
@@ -49,7 +49,8 @@
 			"skills": "Skills",
 			"languages": "Languages",
 			"quote": "Quote",
-			"timeline": "Timeline"
+			"timeline": "Timeline",
+			"contact": "Let’s talk"
 		},
 		"summary": "React & React Native developer with growing expertise in TypeScript and Tailwind CSS. Passionate about creating user-focused web and mobile applications that are simple, intuitive, and enjoyable to use. I value writing clean, maintainable code and I am always eager to explore new tools and best practices that improve both developer experience and product quality. Beyond the technical side, I enjoy working in collaborative environments where knowledge-sharing and problem-solving are part of the culture. My goal is to contribute to meaningful projects while continuously growing as a developer.",
 		"projects": {
@@ -108,12 +109,15 @@
 				"college": {
 					"title": "Bachelor's degree (BSc) - Business Informatics",
 					"subTitle": "Sapientia Hungarian University of Transylvania",
-					"location": "Miercurea Ciuc, Romania"
+					"location": "Miercurea Ciuc, Romania",
+					"shortTitle": "Bachelor's degree (BSc)",
+					"shortSubTitle": "Sapientia"
 				},
 				"school": {
 					"title": "Graduation Diploma - English bilingual track specializing in mathematics and computer science",
 					"subTitle": "Székely Mikó College",
-					"location": "Sfantu Gheorghe, Romania"
+					"location": "Sfantu Gheorghe, Romania",
+					"shortTitle": "Graduation Diploma"
 				}
 			}
 		},
@@ -135,15 +139,39 @@
 		"languages": ["Hungarian", "English", "Romanian"],
 		"quote": {
 			"text": "Every problem is a gift — without problems we would not grow."
-		},
-		"history": {
-			"bachelor_keyword": "Bachelor's",
-			"bachelor_short": "Bachelor's degree (BSc)",
-			"graduation_keyword": "Graduation",
-			"graduation_short": "Graduation Diploma"
 		}
 	},
 	"footer": {
 		"copyright": "All rights reserved"
+	},
+	"a11y": {
+		"skip_to_content": "Skip to main content",
+		"menu": "Menu",
+		"open_navigation": "Open navigation menu",
+		"close_navigation": "Close navigation menu",
+		"section_navigation": "Section navigation",
+		"language": "Language",
+		"theme_cycle": {
+			"system": "Theme: system. Switch to light theme",
+			"light": "Theme: light. Switch to dark theme",
+			"dark": "Theme: dark. Switch to system theme"
+		},
+		"back_to_top": "Back to top",
+		"portrait": "Portrait of {{name}}",
+		"linkedin": "LinkedIn profile (opens in a new tab)",
+		"github": "GitHub profile (opens in a new tab)",
+		"notifications": "Notifications",
+		"carousel": "carousel",
+		"slide": "slide",
+		"projects": {
+			"go_to": "Go to project {{index}}",
+			"slide_label": "Project {{index}} of {{slidesLength}}"
+		},
+		"gallery": {
+			"previous": "Previous screenshot",
+			"next": "Next screenshot",
+			"slide_label": "Screenshot {{index}} of {{slidesLength}}",
+			"image": "{{title}}, screenshot {{index}}"
+		}
 	}
 }

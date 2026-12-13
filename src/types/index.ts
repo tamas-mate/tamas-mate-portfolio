@@ -1,6 +1,5 @@
-import type { ReactNode, Ref } from "react";
+import type { ReactNode } from "react";
 import type { FieldError } from "react-hook-form";
-import type Swiper from "swiper";
 
 import type icons from "@/assets/icons/data.json";
 import type { INPUTLIMITS } from "@/utils/utils";
@@ -17,8 +16,6 @@ export type MobileMenuContextType = {
 	isMenuOpen: boolean;
 	openMenu: () => void;
 	closeMenu: () => void;
-	triggerRef: Ref<HTMLButtonElement>;
-	setTriggerRef: (el: HTMLButtonElement | null) => void;
 };
 
 export type ModalContextType = {
@@ -27,32 +24,20 @@ export type ModalContextType = {
 	closeModal: () => void;
 };
 
-export type SwiperContextType = {
-	lockSwiper: () => void;
-	unlockSwiper: () => void;
-	outerSwiperRef: Ref<Swiper>;
-	setSwiperRef: (el: Swiper | null) => void;
-};
-
 export type ScrollButtonProps = {
 	onClick: () => void;
-};
-
-export type SwitcherProps = {
-	extraClasses?: string;
 };
 
 export type ChildrenProvider = {
 	children: ReactNode;
 };
 
-export type FormData = {
+/** What the visitor types. Template-only values (time, CAPTCHA token) are added when sending. */
+export type ContactFormValues = {
 	name: string;
 	email: string;
 	subject: string;
 	message: string;
-	time: string;
-	"g-recaptcha-response": string;
 };
 
 export type FieldErrorMessageProps = {
@@ -64,22 +49,78 @@ export type FieldErrorMessageProps = {
 
 export type IconName = keyof typeof icons;
 
+/* ---------- Content records: exactly what content.json and Supabase store ---------- */
+export type NavItem = {
+	label: string;
+	href: string;
+};
+
+export type Project = {
+	title: string;
+	description: string;
+	/** File names from src/assets/images, resolved to URLs by resolveImages(). */
+	images: string[];
+	technologies: string[];
+	status: {
+		text: string;
+		link: string | null;
+	};
+};
+
+export type OverviewEntry = {
+	years: string;
+	description: string;
+};
+
+export type TimelineEntry = {
+	/** Stable identity for React keys and element ids. Never reuse or reorder-dependent. */
+	id: string;
+	title: string;
+	subTitle: string;
+	location: string;
+	date: string;
+	icon: IconName;
+	/** Translation key whose value is a list of bullet points. */
+	extra_content?: string;
+	/** Optional translation keys for the compact History card. */
+	shortTitle?: string;
+	shortSubTitle?: string;
+};
+
+export type TimelineSectionId = "work_history" | "education";
+
 export type Content = {
-	header: HeaderProps;
+	header: {
+		name: string;
+		role: string;
+		location: string;
+		cta: string;
+	};
 	main: {
 		navItems: NavItem[];
 		summary: string;
-		projects: ProjectProps[];
-		overview: OverviewContentProps[];
-		timeline: Timeline;
+		projects: Project[];
+		overview: OverviewEntry[];
+		timeline: {
+			work: TimelineEntry[];
+			education: TimelineEntry[];
+		};
 		skills: string;
 		languages: string;
-		quote: QuoteProps;
+		quote: {
+			text: string;
+			author: string;
+		};
 	};
-	footer: FooterProps;
+	footer: {
+		copyright: string;
+	};
 };
 
+/* ---------- Component props: what a component needs to render ---------- */
+
 export type SectionTitleProps = {
+	id?: string;
 	title: string;
 	iconName: keyof typeof icons;
 	stroke?: boolean;
@@ -92,19 +133,9 @@ export type SVGComponentProps = {
 	children?: ReactNode;
 };
 
-export type HeaderProps = {
-	name: string;
-	role: string;
-	location: string;
-	cta: string;
-};
+export type HeaderProps = Content["header"];
 
 export type MainProps = Content["main"];
-
-type NavItem = {
-	label: string;
-	href: string;
-};
 
 export type SideNavProps = {
 	navItems: NavItem[];
@@ -115,83 +146,51 @@ export type SummaryProps = {
 };
 
 export type ProjectCarouselProps = {
+	/** Resolved image URLs, not file names. */
 	images: string[];
+	/** Already translated project title. */
 	title: string;
-};
-
-export type ProjectProps = {
-	title: string;
-	description: string;
-	images: string[];
-	technologies: string[];
-	status: {
-		text: string;
-		link: string | null;
-	};
 };
 
 export type ProjectsProps = {
-	projects: ProjectProps[];
-};
-
-export type OverviewContentProps = {
-	years: string;
-	description: string;
-	className?: string;
+	projects: Project[];
 };
 
 export type OverviewProps = {
-	overview: OverviewContentProps[];
+	overview: OverviewEntry[];
 };
 
-type Timeline = {
-	work: TimelineItemProps[];
-	education: TimelineItemProps[];
-};
-
-export type TimelineItemProps = {
-	title: string;
-	subTitle: string;
-	location: string;
-	date: string;
-	icon: string;
-	iconName?: keyof typeof icons;
-	extra_content?: string | string[];
-	sectionId: string;
-};
+export type OverviewContentProps = OverviewEntry;
 
 export type TimeLineProps = {
-	ref: Ref<HTMLElement>;
-	sectionId: string;
+	sectionId: TimelineSectionId;
 	title: string;
 	iconName: "work" | "education";
-	timelineContent: TimelineItemProps[];
+	timelineContent: TimelineEntry[];
 };
 
 export type SkillsProps = {
-	skills: string | string[];
+	skills: string;
 };
 
 export type LanguagesProps = {
-	languages: string | string[];
+	languages: string;
 };
 
-export type QuoteProps = {
-	text: string;
-	author: string;
+export type QuoteProps = Content["main"]["quote"];
+
+/** A timeline entry plus the section it links to. Built for display, never stored. */
+export type HistoryItem = TimelineEntry & {
+	sectionId: TimelineSectionId;
 };
 
 export type HistoryProps = {
-	timeline: {
-		[K in keyof Timeline]: TimelineItemProps[];
-	};
-	onClick: (id: string) => void;
+	timeline: Content["main"]["timeline"];
 };
 
 export type HistoryRowProps = {
 	index: number;
-	item: TimelineItemProps;
-	onClick: (id: string) => void;
+	item: HistoryItem;
 };
 
-export type FooterProps = Omit<HeaderProps, "location"> & { copyright: string };
+export type FooterProps = Pick<Content["header"], "name" | "role"> & Content["footer"];

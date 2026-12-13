@@ -1,5 +1,6 @@
 {
 	"page_title": "Tamás Máté Portfolió",
+	"loading": "Portfólió betöltése…",
 	"contact_modal": {
 		"form": {
 			"name": "Név",
@@ -12,7 +13,6 @@
 			"recaptcha": "Töltse ki a reCAPTCHA-t"
 		},
 		"validation": {
-			"check_inputs": "Kérjük, ellenőrizze a megadott adatokat!",
 			"recaptcha_failed": "A reCAPTCHA ellenőrzése sikertelen!",
 			"success": "Üzenet sikeresen elküldve!",
 			"send_failed": "Az üzenet elküldése nem sikerült!",
@@ -26,7 +26,7 @@
 			"subject_max": "A tárgy legfeljebb {{value}} karakter lehet!",
 			"message_required": "Az üzenet megadása kötelező!",
 			"message_min": "Az üzenetnek legalább {{value}} karakterből kell állnia!",
-			"message_max": "Az üzenet legfennebb {{value}} karakter lehet!"
+			"message_max": "Az üzenet legfeljebb {{value}} karakter lehet!"
 		},
 		"button": {
 			"send": "Küldés",
@@ -34,7 +34,7 @@
 		}
 	},
 	"header": {
-		"name": "Tamás Máté",
+		"name": "Máté Tamás",
 		"role": "Front-End & React Native Fejlesztő",
 		"location": "Sepsiszentgyörgy, Románia",
 		"cta": "Kapcsolatfelvétel"
@@ -49,7 +49,8 @@
 			"skills": "Készségek",
 			"languages": "Nyelvek",
 			"quote": "Idézet",
-			"timeline": "Idővonal"
+			"timeline": "Idővonal",
+			"contact": "Beszéljünk!"
 		},
 		"summary": "React és React Native fejlesztő, növekvő szakértelemmel a TypeScript és a Tailwind CSS területén. Szenvedélyem a felhasználóközpontú webes és mobilalkalmazások fejlesztése, amelyek egyszerűek, intuitívak és élvezetesek a használat során. Fontosnak tartom a tiszta, jól karbantartható kód írását, és mindig nyitott vagyok új eszközök és bevált gyakorlatok megismerésére, amelyek javítják a fejlesztői élményt és a termék minőségét. A technikai aspektusokon túl értékelem a csapatmunkát olyan környezetben, ahol a tudásmegosztás és a közös problémamegoldás a mindennapi kultúra része. Célom, hogy értékes projektekhez járuljak hozzá, miközben folyamatosan fejlődöm szakemberként.",
 		"projects": {
@@ -108,12 +109,15 @@
 				"college": {
 					"title": "Alapképzés (BSc) - Gazdasági informatika",
 					"subTitle": "Sapientia Erdélyi Magyar Tudományegyetem",
-					"location": "Csíkszereda, Románia"
+					"location": "Csíkszereda, Románia",
+					"shortTitle": "Alapképzés (BSc)",
+					"shortSubTitle": "Sapientia"
 				},
 				"school": {
 					"title": "Érettségi diploma - Matematika-informatika angol kéttannyelvű tagozat",
 					"subTitle": "Székely Mikó Kollégium",
-					"location": "Sepsiszentgyörgy, Románia"
+					"location": "Sepsiszentgyörgy, Románia",
+					"shortTitle": "Érettségi diploma"
 				}
 			}
 		},
@@ -135,15 +139,39 @@
 		"languages": ["Magyar", "Angol", "Román"],
 		"quote": {
 			"text": "Minden probléma ajándék — problémák nélkül nem fejlődnénk."
-		},
-		"history": {
-			"bachelor_keyword": "Alapképzés",
-			"bachelor_short": "Alapképzés (BSc)",
-			"graduation_keyword": "Érettségi",
-			"graduation_short": "Érettségi diploma"
 		}
 	},
 	"footer": {
 		"copyright": "Minden jog fenntartva"
+	},
+	"a11y": {
+		"skip_to_content": "Ugrás a fő tartalomra",
+		"menu": "Menü",
+		"open_navigation": "Navigációs menü megnyitása",
+		"close_navigation": "Navigációs menü bezárása",
+		"section_navigation": "Navigáció a szakaszok között",
+		"language": "Nyelv",
+		"theme_cycle": {
+			"system": "Téma: rendszerbeállítás. Váltás világos témára",
+			"light": "Téma: világos. Váltás sötét témára",
+			"dark": "Téma: sötét. Váltás a rendszerbeállításra"
+		},
+		"back_to_top": "Vissza az oldal tetejére",
+		"portrait": "{{name}} portréja",
+		"linkedin": "LinkedIn-profil (új lapon nyílik meg)",
+		"github": "GitHub-profil (új lapon nyílik meg)",
+		"notifications": "Értesítések",
+		"carousel": "karusszel",
+		"slide": "dia",
+		"projects": {
+			"go_to": "{{index}}. projekt megjelenítése",
+			"slide_label": "Projekt: {{index}} / {{slidesLength}}"
+		},
+		"gallery": {
+			"previous": "Előző képernyőkép",
+			"next": "Következő képernyőkép",
+			"slide_label": "Képernyőkép: {{index}} / {{slidesLength}}",
+			"image": "{{title}} – {{index}}. képernyőkép"
+		}
 	}
 }

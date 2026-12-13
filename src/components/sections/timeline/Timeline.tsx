@@ -1,16 +1,17 @@
-import SectionTitle from "../../ui/SectionTitle";
+import PortfolioSection from "@/components/ui/PortfolioSection";
 import TimelineItem from "./TimelineItem";
 
-import type { IconName, TimeLineProps } from "@/types";
+import type { TimeLineProps } from "@/types";
 
-const Timeline = ({ ref, sectionId, title, iconName, timelineContent }: TimeLineProps) => {
+const Timeline = ({ sectionId, title, iconName, timelineContent }: TimeLineProps) => {
 	return (
-		<section ref={ref} id={sectionId} className="flex flex-col gap-y-7.5">
-			<SectionTitle title={title} iconName={iconName} />
-			{timelineContent.map((item, index) => {
-				return <TimelineItem key={"timeline-item-" + index} iconName={item.icon as IconName} {...item} />;
-			})}
-		</section>
+		<PortfolioSection id={sectionId} title={title} iconName={iconName}>
+			<ol className="flex flex-col gap-y-7.5">
+				{timelineContent.map((entry) => {
+					return <TimelineItem key={entry.id} {...entry} />;
+				})}
+			</ol>
+		</PortfolioSection>
 	);
 };
 export default Timeline;
