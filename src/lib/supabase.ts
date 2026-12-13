@@ -1,6 +1,6 @@
-import { createClient, type SupabaseClient, type SupabaseClientOptions } from "@supabase/supabase-js";
+import { PostgrestClient } from "@supabase/postgrest-js";
 
-let client: SupabaseClient | undefined;
+let client: PostgrestClient | undefined;
 
 export class SupabaseConfigurationError extends Error {
 	constructor(cause: unknown) {
@@ -9,7 +9,7 @@ export class SupabaseConfigurationError extends Error {
 	}
 }
 
-export const getSupabase = (options: SupabaseClientOptions<"public"> = {}): SupabaseClient => {
+export const getSupabase = (): PostgrestClient => {
 	if (client) return client;
 
 	const url = import.meta.env.VITE_SUPABASE_URL;
@@ -20,12 +20,10 @@ export const getSupabase = (options: SupabaseClientOptions<"public"> = {}): Supa
 	}
 
 	try {
-		client = createClient(url, key, {
-			...options,
-			db: {
-				...options.db,
-				retry: false,
-			},
+		// Supabase serves its database API (PostgREST) under /rest/v1. new URL throws on a malformed URL.
+		client = new PostgrestClient(new URL("/rest/v1", url).href, {
+			headers: { apikey: key },
+			retry: false,
 		});
 
 		return client;

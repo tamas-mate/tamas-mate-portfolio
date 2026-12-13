@@ -17,7 +17,7 @@ It showcases projects, skills, and contact options with a focus on **performance
 - **Data fetching & caching:** `@tanstack/react-query`
 - **Image/gallery/slider:** `swiper`
 - **Sticky section nav:** `react-scrollspy-navigation`
-- **Hosted data:** Supabase SDK for data storage
+- **Hosted data:** Supabase (PostgREST client) for data storage
 - **Code style & formatting:** Prettier
 
 ---
@@ -28,7 +28,7 @@ It showcases projects, skills, and contact options with a focus on **performance
 - **Styling:** Tailwind v4 (`@tailwindcss/vite`), CSS variables via `@theme`
 - **i18n:** `i18next`, `react-i18next`
 - **Forms & Email:** `@emailjs/browser`, `react-google-recaptcha`
-- **Data:** `@tanstack/react-query`, `@supabase/supabase-js`
+- **Data:** `@tanstack/react-query`, `@supabase/postgrest-js`
 - **UI/UX:** `react-toastify`, `swiper`, `react-scrollspy-navigation`
 - **Tooling:** `prettier`
 
