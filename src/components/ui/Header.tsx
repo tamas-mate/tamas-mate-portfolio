@@ -10,8 +10,8 @@ import { useTheme } from "@/context/theme/theme-context";
 import type { HeaderProps } from "@/types";
 import icons from "../../assets/icons/data.json";
 import profileBackgroundCoffee from "../../assets/images/bgcoffee.avif";
-import profileBackgroundDark from "../../assets/images/bgdark.png";
-import profileBackgroundLight from "../../assets/images/bglight.png";
+import profileBackgroundDark from "../../assets/images/bgdark.avif";
+import profileBackgroundLight from "../../assets/images/bglight.avif";
 import profilePicture from "../../assets/images/profile.avif";
 
 const rndNr = Math.floor(Math.random() * 2);
@@ -33,7 +33,7 @@ const Header = ({ name, role, location, cta }: HeaderProps) => {
 		<header className="bg-primary w-full max-w-260 sm:px-7.5 xl:px-0">
 			<div className="bg-secondary sm:border-border-gray flex flex-col items-center justify-between gap-y-36 rounded-b-sm sm:border-x sm:border-b sm:border-solid lg:gap-y-18">
 				<div className="relative h-87.5 w-full">
-					<img src={decideBackground()} alt="" className="h-full w-full object-cover" />
+					<img src={decideBackground()} alt="" fetchPriority="high" className="h-full w-full object-cover" />
 					<LanguageSwitcher />
 					<ThemeSwitcher />
 					<HamburgerButton
