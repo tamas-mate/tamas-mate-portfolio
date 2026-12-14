@@ -1,6 +1,10 @@
 import { createContext, useContext } from "react";
 
-import type { MobileMenuContextType } from "@/types";
+type MobileMenuContextType = {
+	isMenuOpen: boolean;
+	openMenu: () => void;
+	closeMenu: () => void;
+};
 
 export const MobileMenuContext = createContext<MobileMenuContextType | undefined>(undefined);
 

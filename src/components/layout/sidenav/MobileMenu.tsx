@@ -8,7 +8,7 @@ import { useMobileMenu } from "@/context/menu/mobile-menu-context";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { scrollToSection } from "@/utils/scrollToSection";
 
-import type { SideNavProps } from "@/types";
+import type { SideNavProps } from "./SideNav";
 
 // Tailwind's 3xl breakpoint (110rem). From there on, SideNav replaces this menu.
 const DESKTOP_QUERY = "(min-width: 110rem)";

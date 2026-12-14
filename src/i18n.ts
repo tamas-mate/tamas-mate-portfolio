@@ -1,9 +1,9 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
-import translationEN from "./locales/src/i18n/en.json";
-import translationHU from "./locales/src/i18n/hu.json";
-import translationRO from "./locales/src/i18n/ro.json";
+import translationEN from "@/locales/src/i18n/en.json";
+import translationHU from "@/locales/src/i18n/hu.json";
+import translationRO from "@/locales/src/i18n/ro.json";
 
 import { readStorage, writeStorage } from "@/utils/storage";
 

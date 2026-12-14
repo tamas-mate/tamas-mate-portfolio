@@ -21,5 +21,14 @@ export default defineConfig([
 			ecmaVersion: 2020,
 			globals: globals.browser,
 		},
+		rules: {
+			// "./" only for files in the same folder; anything up ("../") or down ("./folder/") uses the @/ alias.
+			"no-restricted-imports": [
+				"error",
+				{
+					patterns: [{ regex: "^(\\.\\./|\\./[^/]+/)", message: "Use the @/ alias for imports outside this folder." }],
+				},
+			],
+		},
 	},
 ]);

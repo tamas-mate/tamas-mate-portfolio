@@ -1,18 +1,20 @@
 import { useTranslation } from "react-i18next";
 
-import LanguageSwitcher from "../language-switcher/LanguageSwitcher";
-import HamburgerButton from "../sidenav/HamburgerButton";
-import ThemeSwitcher from "../theme-switcher/ThemeSwitcher";
-import SVGComponent from "./SVGComponent";
+import LanguageSwitcher from "./LanguageSwitcher";
+import HamburgerButton from "@/components/layout/sidenav/HamburgerButton";
+import ThemeSwitcher from "./ThemeSwitcher";
+import SVGComponent from "@/components/ui/SVGComponent";
 
 import { useMobileMenu } from "@/context/menu/mobile-menu-context";
 import { useTheme } from "@/context/theme/theme-context";
-import type { HeaderProps } from "@/types";
-import icons from "../../assets/icons/data.json";
-import profileBackgroundCoffee from "../../assets/images/bgcoffee.avif";
-import profileBackgroundDark from "../../assets/images/bgdark.avif";
-import profileBackgroundLight from "../../assets/images/bglight.avif";
-import profilePicture from "../../assets/images/profile.avif";
+import type { Content } from "@/types/content";
+import icons from "@/assets/icons/data.json";
+import profileBackgroundCoffee from "@/assets/images/bgcoffee.avif";
+import profileBackgroundDark from "@/assets/images/bgdark.avif";
+import profileBackgroundLight from "@/assets/images/bglight.avif";
+import profilePicture from "@/assets/images/profile.avif";
+
+type HeaderProps = Content["header"];
 
 const rndNr = Math.floor(Math.random() * 2);
 
@@ -44,7 +46,7 @@ const Header = ({ name, role, location, cta }: HeaderProps) => {
 						onClick={openMenu}
 						className="absolute top-12 right-2.75 focus-ring-on-image"
 					/>
-					<div className="absolute inset-0 m-auto h-60 w-60 translate-y-42.5 transform overflow-hidden rounded-full border-6 border-solid border-white lg:top-auto lg:right-auto lg:-bottom-8.5 lg:left-12 lg:translate-y-0 lg:transform-none">
+					<div className="profile-portrait">
 						<img
 							src={profilePicture}
 							alt={t("a11y.portrait", { name: t(name) })}
@@ -59,11 +61,11 @@ const Header = ({ name, role, location, cta }: HeaderProps) => {
 						</h1>
 						<div className="flex flex-col justify-center gap-y-2 lg:flex-row lg:justify-start lg:gap-18">
 							<div className="flex flex-row items-center justify-center gap-x-3 lg:justify-start">
-								<SVGComponent className={"size-4 fill-accent"} {...icons["work"]} />
+								<SVGComponent className="size-4 fill-accent" {...icons["work"]} />
 								<span>{t(role)}</span>
 							</div>
 							<div className="flex flex-row items-center justify-center gap-x-3 lg:justify-start">
-								<SVGComponent className={"size-4 fill-accent"} {...icons["location"]} />
+								<SVGComponent className="size-4 fill-accent" {...icons["location"]} />
 								<span>{t(location)}</span>
 							</div>
 						</div>

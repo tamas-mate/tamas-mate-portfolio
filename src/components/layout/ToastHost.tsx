@@ -1,8 +1,20 @@
 import { useTranslation } from "react-i18next";
-import { ToastContainer } from "react-toastify";
+import { Bounce, ToastContainer, type ToastContainerProps } from "react-toastify";
 
 import { useTheme } from "@/context/theme/theme-context";
-import { toastContainerConfig } from "@/utils/utils";
+
+const toastContainerConfig: ToastContainerProps = {
+	position: "bottom-center",
+	autoClose: 5000,
+	hideProgressBar: false,
+	newestOnTop: false,
+	closeOnClick: true,
+	rtl: false,
+	pauseOnFocusLoss: true,
+	draggable: true,
+	pauseOnHover: true,
+	transition: Bounce,
+};
 
 const ToastHost = () => {
 	const { isDark } = useTheme();

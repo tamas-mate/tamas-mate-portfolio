@@ -24,7 +24,7 @@ vi.mock("react-google-recaptcha", () => ({
 	}),
 }));
 
-// Keep the real module (utils.ts imports its Bounce animation), replace only toast.
+// Replace only toast and keep the rest of the real module, so its other exports (Bounce, ToastContainer) still work.
 vi.mock("react-toastify", async (importOriginal) => ({
 	...(await importOriginal<typeof import("react-toastify")>()),
 	toast: { success: vi.fn(), error: vi.fn() },
@@ -92,6 +92,25 @@ describe("ContactForm", () => {
 		);
 		expect(screen.getByLabelText("contact_modal.form.name")).toHaveValue("");
 		expect(resetCaptcha).toHaveBeenCalled();
+	});
+
+	it("keeps the message's line breaks and trims only its ends", async () => {
+		const user = userEvent.setup();
+		render(<ContactForm />);
+
+		await fillValidForm(user);
+		const message = screen.getByLabelText("contact_modal.form.message");
+		await user.clear(message);
+		await user.type(message, "  Hi Ada,{Enter}{Enter}Can we talk?  ");
+		await submit(user);
+
+		await waitFor(() => expect(send).toHaveBeenCalledTimes(1));
+		expect(send).toHaveBeenCalledWith(
+			"test-service",
+			"test-template",
+			expect.objectContaining({ message: "Hi Ada,\n\nCan we talk?" }),
+			expect.anything(),
+		);
 	});
 
 	it("does not send an empty form and marks the fields invalid", async () => {

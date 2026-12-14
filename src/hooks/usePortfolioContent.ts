@@ -5,7 +5,7 @@ import rawFallbackContent from "@/data/content.json";
 import { InvalidContentError, parseContent } from "@/data/parseContent";
 import { getSupabase, SupabaseConfigurationError } from "@/lib/supabase";
 
-import type { Content } from "@/types";
+import type { Content } from "@/types/content";
 
 const loadFallbackContent = (): Content => {
 	const content = parseContent(rawFallbackContent);

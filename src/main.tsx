@@ -6,9 +6,9 @@ import "./i18n";
 import "./index.css";
 
 import App from "./App.tsx";
-import ToastHost from "./components/ToastHost.tsx";
-import MobileMenuProvider from "./context/menu/MobileMenuProvider.tsx";
-import ThemeProvider from "./context/theme/ThemeProvider.tsx";
+import ToastHost from "@/components/layout/ToastHost.tsx";
+import MobileMenuProvider from "@/context/menu/MobileMenuProvider.tsx";
+import ThemeProvider from "@/context/theme/ThemeProvider.tsx";
 
 const queryClient = new QueryClient();
 

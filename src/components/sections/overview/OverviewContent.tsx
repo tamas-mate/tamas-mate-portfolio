@@ -2,7 +2,9 @@ import { useTranslation } from "react-i18next";
 
 import Panel from "@/components/ui/Panel";
 
-import type { OverviewContentProps } from "@/types";
+import type { OverviewEntry } from "@/types/content";
+
+type OverviewContentProps = OverviewEntry;
 
 const OverviewContent = ({ years, description }: OverviewContentProps) => {
 	const { t } = useTranslation();

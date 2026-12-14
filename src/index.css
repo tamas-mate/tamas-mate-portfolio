@@ -117,6 +117,11 @@
 		transform: rotate(-45deg) translateY(6px) translateX(-6px);
 	}
 
+	/* Portrait: centered over the header image on small screens, overlapping its bottom-left corner from lg. */
+	.profile-portrait {
+		@apply absolute inset-0 m-auto h-60 w-60 translate-y-42.5 transform overflow-hidden rounded-full border-6 border-solid border-white lg:top-auto lg:right-auto lg:-bottom-8.5 lg:left-12 lg:translate-y-0 lg:transform-none;
+	}
+
 	/* Library variables declared on the library's own element beat their :root defaults, whatever the layer. */
 	.swiper {
 		--swiper-theme-color: var(--color-accent);

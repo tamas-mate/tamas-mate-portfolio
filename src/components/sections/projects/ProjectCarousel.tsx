@@ -5,7 +5,12 @@ import "swiper/css/navigation";
 import { A11y, Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import type { ProjectCarouselProps } from "@/types";
+type ProjectCarouselProps = {
+	/** Resolved image URLs, not file names. */
+	images: string[];
+	/** Already translated project title. */
+	title: string;
+};
 
 const ProjectCarousel = ({ images, title }: ProjectCarouselProps) => {
 	const { t, i18n } = useTranslation();

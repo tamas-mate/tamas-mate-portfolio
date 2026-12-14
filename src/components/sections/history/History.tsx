@@ -6,7 +6,11 @@ import HistoryRow from "./HistoryRow";
 
 import { toHistoryItems } from "./historyItems";
 
-import type { HistoryProps } from "@/types";
+import type { Content } from "@/types/content";
+
+type HistoryProps = {
+	timeline: Content["main"]["timeline"];
+};
 
 const History = ({ timeline }: HistoryProps) => {
 	const { t } = useTranslation();

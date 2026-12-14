@@ -1,10 +1,16 @@
 import { useTranslation } from "react-i18next";
 
-import SVGComponent from "../../ui/SVGComponent";
+import SVGComponent from "@/components/ui/SVGComponent";
 
-import type { HistoryRowProps } from "@/types";
+import type { HistoryItem } from "./historyItems";
+
 import { cl } from "@/utils/utils";
-import icons from "../../../assets/icons/data.json";
+import icons from "@/assets/icons/data.json";
+
+type HistoryRowProps = {
+	index: number;
+	item: HistoryItem;
+};
 
 const HistoryRow = ({ index, item }: HistoryRowProps) => {
 	const { t } = useTranslation();
@@ -20,7 +26,7 @@ const HistoryRow = ({ index, item }: HistoryRowProps) => {
 				{/* A real link: reachable with Tab, announced as a link, works with middle-click and the URL. */}
 				<a href={`#${item.sectionId}`} className="history-row-item">
 					<div className="mt-1.5 rounded-sm bg-light-blue p-3 group-hover:bg-primary dark:bg-primary/50 dark:group-hover:bg-surface-muted">
-						<SVGComponent className={"size-6 fill-accent"} {...icons[item.icon]} />
+						<SVGComponent className="size-6 fill-accent" {...icons[item.icon]} />
 					</div>
 					<div className="flex flex-col gap-y-2">
 						<p className="text-base font-bold">{t(item.shortTitle ?? item.title)}</p>

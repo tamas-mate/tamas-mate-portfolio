@@ -1,4 +1,11 @@
-import type { SVGComponentProps } from "@/types";
+import type { ReactNode } from "react";
+
+type SVGComponentProps = {
+	className: string;
+	viewBox: string;
+	path?: string;
+	children?: ReactNode;
+};
 
 const SVGComponent = ({ className, viewBox, path, children }: SVGComponentProps) => {
 	return (

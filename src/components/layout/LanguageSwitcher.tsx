@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import SVGComponent from "../ui/SVGComponent";
+import SVGComponent from "@/components/ui/SVGComponent";
 
 import { cl } from "@/utils/utils";
 
-import icons from "../../assets/icons/data.json";
+import icons from "@/assets/icons/data.json";
 
 const LanguageSwitcher = () => {
 	const { t, i18n } = useTranslation();

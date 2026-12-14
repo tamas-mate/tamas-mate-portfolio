@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import SectionTitle from "./SectionTitle";
 
-import type { IconName } from "@/types";
+import type { IconName } from "@/types/content";
 
 type PortfolioSectionProps = {
 	id: string;

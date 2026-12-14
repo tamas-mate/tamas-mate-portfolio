@@ -1,4 +1,4 @@
-import SVGComponent from "../../ui/SVGComponent";
+import SVGComponent from "@/components/ui/SVGComponent";
 
 const Skill = ({ skill }: { skill: string }) => {
 	return (
