@@ -2,27 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { toast } from "react-toastify";
 
 import Panel from "@/components/ui/Panel";
 import PortfolioSection from "@/components/ui/PortfolioSection";
 import FormField from "./FormField";
 
+import { useContactSubmission } from "@/hooks/useContactSubmission";
 import type { ContactFormValues } from "@/types";
-import { cl, collapseTrim, getFormattedDate, INPUTLIMITS, trimEnds } from "@/utils/utils";
-
-// reCAPTCHA v2 has no "challenge closed" callback: if the visitor closes the image challenge,
-// executeAsync() never settles. Racing it against a timer guarantees the submission always ends.
-const RECAPTCHA_TIMEOUT_MS = 60_000;
-
-const getRecaptchaToken = async (recaptcha: ReCAPTCHA) => {
-	let timer: ReturnType<typeof setTimeout> | undefined;
-	const timeout = new Promise<null>((resolve) => {
-		timer = setTimeout(() => resolve(null), RECAPTCHA_TIMEOUT_MS);
-	});
-
-	return Promise.race([recaptcha.executeAsync(), timeout]).finally(() => clearTimeout(timer));
-};
+import { cl, collapseTrim, INPUTLIMITS, trimEnds } from "@/utils/utils";
 
 const ContactForm = () => {
 	const recaptcha = useRef<ReCAPTCHA | null>(null);
@@ -79,55 +66,11 @@ const ContactForm = () => {
 		};
 	}, []);
 
+	const submitMessage = useContactSubmission(recaptcha);
+
 	// React Hook Form keeps isSubmitting true until this promise settles, so it is the single "pending" owner.
-	const onSubmit = async (data: ContactFormValues) => {
-		try {
-			const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-			const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-			const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-			if (!serviceId || !templateId || !publicKey) {
-				toast.error(t("contact_modal.validation.send_failed"));
-				console.error("Missing EmailJS configuration in environment variables.");
-				return;
-			}
-
-			const token = recaptcha.current ? await getRecaptchaToken(recaptcha.current) : null;
-
-			if (!token) {
-				toast.error(t("contact_modal.validation.recaptcha_failed"));
-				return;
-			}
-
-			// Loaded on send, not at startup: emailjs reads localStorage when it loads, which throws when site data is blocked.
-			const { default: emailjs } = await import("@emailjs/browser");
-
-			// EmailJS 5 resolves only for 2xx responses and rejects otherwise, so reaching the next line means "sent".
-			await emailjs.send(
-				serviceId,
-				templateId,
-				{
-					name: data.name,
-					email: data.email,
-					title: data.subject,
-					message: data.message,
-					time: getFormattedDate(),
-					"g-recaptcha-response": token,
-				},
-				{
-					publicKey,
-				},
-			);
-
-			toast.success(t("contact_modal.validation.success"));
-			reset();
-		} catch (error) {
-			toast.error(t("contact_modal.validation.send_failed"));
-			console.error("Failed to send the message! Error:", error);
-		} finally {
-			// Runs after success, failure, AND the early return above: a token is single-use either way.
-			recaptcha.current?.reset();
-		}
+	const onSubmit = async (values: ContactFormValues) => {
+		if (await submitMessage(values)) reset();
 	};
 
 	return (
