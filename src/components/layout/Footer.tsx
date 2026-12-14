@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import SVGComponent from "./SVGComponent";
+import SVGComponent from "@/components/ui/SVGComponent";
 
 import icons from "../../assets/icons/data.json";
 

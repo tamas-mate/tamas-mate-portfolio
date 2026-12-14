@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 
-import SVGComponent from "./ui/SVGComponent";
+import SVGComponent from "@/components/ui/SVGComponent";
 
 import { cl } from "@/utils/utils";
 

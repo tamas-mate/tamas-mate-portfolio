@@ -9,8 +9,8 @@ import Quote from "../sections/quote/Quote";
 import Skills from "../sections/skills/Skills";
 import Summary from "../sections/summary/Summary";
 import Timeline from "../sections/timeline/Timeline";
-import MobileMenu from "../sidenav/MobileMenu";
-import SideNav from "../sidenav/SideNav";
+import MobileMenu from "./sidenav/MobileMenu";
+import SideNav from "./sidenav/SideNav";
 
 import type { Content } from "@/types/content";
 

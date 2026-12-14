@@ -48,7 +48,7 @@ CI (`.github/workflows/ci.yml`) runs `lint`, `format:check`, `build` and `test:r
 
 - Keep application code in `src/`, using TypeScript and React components.
 - Use the `@/` alias for imports from `src/`.
-- Keep reusable interface components in `src/components/ui/` and page sections in `src/components/sections/`.
+- Keep the page frame (components mounted once: `Header`, `Main`, `Footer`, navigation, controls, the toast host) in `src/components/layout/`, reusable interface components in `src/components/ui/` and page sections in `src/components/sections/`.
 - Keep shared content typed as `Content`. The app loads remote content through Supabase and uses `src/data/content.json` as fallback content.
 - Keep application providers in `src/main.tsx` and their contexts under `src/context/`.
 - Put user facing text in the English, Hungarian, and Romanian locale files, and access it with `useTranslation`.

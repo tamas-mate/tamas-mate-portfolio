@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 
-import LanguageSwitcher from "../language-switcher/LanguageSwitcher";
-import HamburgerButton from "../sidenav/HamburgerButton";
-import ThemeSwitcher from "../theme-switcher/ThemeSwitcher";
-import SVGComponent from "./SVGComponent";
+import LanguageSwitcher from "./LanguageSwitcher";
+import HamburgerButton from "./sidenav/HamburgerButton";
+import ThemeSwitcher from "./ThemeSwitcher";
+import SVGComponent from "@/components/ui/SVGComponent";
 
 import { useMobileMenu } from "@/context/menu/mobile-menu-context";
 import { useTheme } from "@/context/theme/theme-context";
