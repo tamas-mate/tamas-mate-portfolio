@@ -94,6 +94,25 @@ describe("ContactForm", () => {
 		expect(resetCaptcha).toHaveBeenCalled();
 	});
 
+	it("keeps the message's line breaks and trims only its ends", async () => {
+		const user = userEvent.setup();
+		render(<ContactForm />);
+
+		await fillValidForm(user);
+		const message = screen.getByLabelText("contact_modal.form.message");
+		await user.clear(message);
+		await user.type(message, "  Hi Ada,{Enter}{Enter}Can we talk?  ");
+		await submit(user);
+
+		await waitFor(() => expect(send).toHaveBeenCalledTimes(1));
+		expect(send).toHaveBeenCalledWith(
+			"test-service",
+			"test-template",
+			expect.objectContaining({ message: "Hi Ada,\n\nCan we talk?" }),
+			expect.anything(),
+		);
+	});
+
 	it("does not send an empty form and marks the fields invalid", async () => {
 		const user = userEvent.setup();
 		render(<ContactForm />);
