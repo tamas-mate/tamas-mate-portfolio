@@ -60,11 +60,7 @@ const ContactForm = () => {
 
 		const observer = createObserver();
 
-		return () => {
-			if (panelRefCurrent) {
-				observer.unobserve(panelRefCurrent);
-			}
-		};
+		return () => observer.disconnect();
 	}, []);
 
 	const submitMessage = useContactSubmission(recaptcha);

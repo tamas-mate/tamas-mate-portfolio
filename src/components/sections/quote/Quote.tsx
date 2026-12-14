@@ -16,8 +16,8 @@ const Quote = ({ text, author }: QuoteProps) => {
 		<PortfolioSection id="quote" title={t("main.sections.quote")} iconName="quote">
 			<Panel>
 				<div className="relative min-h-15 w-full">
-					<div className={"absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform"}>
-						<SVGComponent className={"size-25 fill-surface-muted/50"} {...icons["quote"]} />
+					<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform">
+						<SVGComponent className="size-25 fill-surface-muted/50" {...icons["quote"]} />
 					</div>
 					<figure className="relative flex flex-col text-center">
 						<blockquote className="pt-12 pb-8">

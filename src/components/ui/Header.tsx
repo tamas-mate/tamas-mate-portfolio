@@ -61,11 +61,11 @@ const Header = ({ name, role, location, cta }: HeaderProps) => {
 						</h1>
 						<div className="flex flex-col justify-center gap-y-2 lg:flex-row lg:justify-start lg:gap-18">
 							<div className="flex flex-row items-center justify-center gap-x-3 lg:justify-start">
-								<SVGComponent className={"size-4 fill-accent"} {...icons["work"]} />
+								<SVGComponent className="size-4 fill-accent" {...icons["work"]} />
 								<span>{t(role)}</span>
 							</div>
 							<div className="flex flex-row items-center justify-center gap-x-3 lg:justify-start">
-								<SVGComponent className={"size-4 fill-accent"} {...icons["location"]} />
+								<SVGComponent className="size-4 fill-accent" {...icons["location"]} />
 								<span>{t(location)}</span>
 							</div>
 						</div>
