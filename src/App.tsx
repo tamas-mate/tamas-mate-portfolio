@@ -1,12 +1,12 @@
 import { useTranslation } from "react-i18next";
 
-import ScrollButton from "./components/layout/ScrollButton";
-import Footer from "./components/layout/Footer";
-import Header from "./components/layout/Header";
-import LoadingSpinner from "./components/ui/LoadingSpinner";
-import Main from "./components/layout/Main";
+import ScrollButton from "@/components/layout/ScrollButton";
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import Main from "@/components/layout/Main";
 
-import { usePortfolioContent } from "./hooks/usePortfolioContent";
+import { usePortfolioContent } from "@/hooks/usePortfolioContent";
 
 const App = () => {
 	const { showInitialLoader, content } = usePortfolioContent();

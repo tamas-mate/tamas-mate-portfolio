@@ -2,10 +2,10 @@ import { useTranslation } from "react-i18next";
 
 import Panel from "@/components/ui/Panel";
 import PortfolioSection from "@/components/ui/PortfolioSection";
-import SVGComponent from "../../ui/SVGComponent";
+import SVGComponent from "@/components/ui/SVGComponent";
 
 import type { Content } from "@/types/content";
-import icons from "../../../assets/icons/data.json";
+import icons from "@/assets/icons/data.json";
 
 type QuoteProps = Content["main"]["quote"];
 

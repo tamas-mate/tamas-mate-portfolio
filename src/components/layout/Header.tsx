@@ -1,18 +1,18 @@
 import { useTranslation } from "react-i18next";
 
 import LanguageSwitcher from "./LanguageSwitcher";
-import HamburgerButton from "./sidenav/HamburgerButton";
+import HamburgerButton from "@/components/layout/sidenav/HamburgerButton";
 import ThemeSwitcher from "./ThemeSwitcher";
 import SVGComponent from "@/components/ui/SVGComponent";
 
 import { useMobileMenu } from "@/context/menu/mobile-menu-context";
 import { useTheme } from "@/context/theme/theme-context";
 import type { Content } from "@/types/content";
-import icons from "../../assets/icons/data.json";
-import profileBackgroundCoffee from "../../assets/images/bgcoffee.avif";
-import profileBackgroundDark from "../../assets/images/bgdark.avif";
-import profileBackgroundLight from "../../assets/images/bglight.avif";
-import profilePicture from "../../assets/images/profile.avif";
+import icons from "@/assets/icons/data.json";
+import profileBackgroundCoffee from "@/assets/images/bgcoffee.avif";
+import profileBackgroundDark from "@/assets/images/bgdark.avif";
+import profileBackgroundLight from "@/assets/images/bglight.avif";
+import profilePicture from "@/assets/images/profile.avif";
 
 type HeaderProps = Content["header"];
 

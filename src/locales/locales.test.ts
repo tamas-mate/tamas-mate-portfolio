@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import en from "./src/i18n/en.json";
-import hu from "./src/i18n/hu.json";
-import ro from "./src/i18n/ro.json";
+import en from "@/locales/src/i18n/en.json";
+import hu from "@/locales/src/i18n/hu.json";
+import ro from "@/locales/src/i18n/ro.json";
 
 const leaves = (value: unknown, prefix = ""): string[] =>
 	typeof value === "object" && value !== null && !Array.isArray(value)

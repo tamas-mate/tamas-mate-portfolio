@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import SVGComponent from "@/components/ui/SVGComponent";
 
-import icons from "../../assets/icons/data.json";
+import icons from "@/assets/icons/data.json";
 
 import type { Content } from "@/types/content";
 

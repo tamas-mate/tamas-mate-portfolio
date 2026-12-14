@@ -1,16 +1,16 @@
 import { useTranslation } from "react-i18next";
 
-import ContactForm from "../sections/contact-form/ContactForm";
-import History from "../sections/history/History";
-import Languages from "../sections/languages/Languages";
-import Overview from "../sections/overview/Overview";
-import Projects from "../sections/projects/Projects";
-import Quote from "../sections/quote/Quote";
-import Skills from "../sections/skills/Skills";
-import Summary from "../sections/summary/Summary";
-import Timeline from "../sections/timeline/Timeline";
-import MobileMenu from "./sidenav/MobileMenu";
-import SideNav from "./sidenav/SideNav";
+import ContactForm from "@/components/sections/contact-form/ContactForm";
+import History from "@/components/sections/history/History";
+import Languages from "@/components/sections/languages/Languages";
+import Overview from "@/components/sections/overview/Overview";
+import Projects from "@/components/sections/projects/Projects";
+import Quote from "@/components/sections/quote/Quote";
+import Skills from "@/components/sections/skills/Skills";
+import Summary from "@/components/sections/summary/Summary";
+import Timeline from "@/components/sections/timeline/Timeline";
+import MobileMenu from "@/components/layout/sidenav/MobileMenu";
+import SideNav from "@/components/layout/sidenav/SideNav";
 
 import type { Content } from "@/types/content";
 

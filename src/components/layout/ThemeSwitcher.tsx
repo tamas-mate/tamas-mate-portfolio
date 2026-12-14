@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 
 import { type Theme, useTheme } from "@/context/theme/theme-context";
-import SVGComponent from "../ui/SVGComponent";
+import SVGComponent from "@/components/ui/SVGComponent";
 
-import icons from "../../assets/icons/data.json";
+import icons from "@/assets/icons/data.json";
 
 const THEME_ICON = {
 	light: "sun",

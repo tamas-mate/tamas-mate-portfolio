@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import Panel from "@/components/ui/Panel";
 import PortfolioSection from "@/components/ui/PortfolioSection";
-import SVGComponent from "../../ui/SVGComponent";
+import SVGComponent from "@/components/ui/SVGComponent";
 
 import { useTranslatedList } from "@/hooks/useTranslatedList";
 

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import Panel from "@/components/ui/Panel";
-import SVGComponent from "../../ui/SVGComponent";
+import SVGComponent from "@/components/ui/SVGComponent";
 import TimelineItemDetails from "./TimelineItemDetails";
 
 import icons from "@/assets/icons/data.json";

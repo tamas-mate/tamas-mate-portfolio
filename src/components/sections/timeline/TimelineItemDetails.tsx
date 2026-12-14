@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import SVGComponent from "../../ui/SVGComponent";
+import SVGComponent from "@/components/ui/SVGComponent";
 
 import { useTranslatedList } from "@/hooks/useTranslatedList";
 import { cl } from "@/utils/utils";
