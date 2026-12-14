@@ -9,7 +9,7 @@ import PortfolioSection from "@/components/ui/PortfolioSection";
 import FormField from "./FormField";
 
 import type { ContactFormValues } from "@/types";
-import { cl, collapseTrim, getFormattedDate, INPUTLIMITS } from "@/utils/utils";
+import { cl, collapseTrim, getFormattedDate, INPUTLIMITS, trimEnds } from "@/utils/utils";
 
 // reCAPTCHA v2 has no "challenge closed" callback: if the visitor closes the image challenge,
 // executeAsync() never settles. Racing it against a timer guarantees the submission always ends.
@@ -202,7 +202,7 @@ const ContactForm = () => {
 								<textarea
 									{...register("message", {
 										required: { value: true, message: "contact_modal.validation.message_required" },
-										setValueAs: collapseTrim,
+										setValueAs: trimEnds,
 										maxLength: { value: INPUTLIMITS.message.max, message: "contact_modal.validation.message_max" },
 										validate: {
 											minLength: (value) =>
