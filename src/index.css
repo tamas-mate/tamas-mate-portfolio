@@ -127,6 +127,13 @@
 		--swiper-theme-color: var(--color-accent);
 	}
 
+	/* Swiper's arrows and bullets are empty divs and spans, so a fast double-click selects the nearest text (the project title). */
+	.swiper-button-prev,
+	.swiper-button-next,
+	.swiper-pagination-bullet {
+		@apply select-none;
+	}
+
 	/* The icon and bar variables are already resolved on :root, so override them, not --toastify-color-success. */
 	.Toastify {
 		--toastify-icon-color-success: var(--color-accent);
