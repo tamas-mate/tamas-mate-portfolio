@@ -46,7 +46,7 @@ const Header = ({ name, role, location, cta }: HeaderProps) => {
 						onClick={openMenu}
 						className="absolute top-12 right-2.75 focus-ring-on-image"
 					/>
-					<div className="absolute inset-0 m-auto h-60 w-60 translate-y-42.5 transform overflow-hidden rounded-full border-6 border-solid border-white lg:top-auto lg:right-auto lg:-bottom-8.5 lg:left-12 lg:translate-y-0 lg:transform-none">
+					<div className="profile-portrait">
 						<img
 							src={profilePicture}
 							alt={t("a11y.portrait", { name: t(name) })}
