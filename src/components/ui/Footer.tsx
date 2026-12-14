@@ -4,7 +4,9 @@ import SVGComponent from "./SVGComponent";
 
 import icons from "../../assets/icons/data.json";
 
-import type { FooterProps } from "@/types";
+import type { Content } from "@/types/content";
+
+type FooterProps = Pick<Content["header"], "name" | "role"> & Content["footer"];
 
 const Footer = ({ name, role, copyright }: FooterProps) => {
 	const { t } = useTranslation();

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { toHistoryItems } from "./historyItems";
 
-import type { TimelineEntry } from "@/types";
+import type { TimelineEntry } from "@/types/content";
 
 const entry = (id: string, extra?: string): TimelineEntry => ({
 	id,

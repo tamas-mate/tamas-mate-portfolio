@@ -4,8 +4,10 @@ import Panel from "@/components/ui/Panel";
 import PortfolioSection from "@/components/ui/PortfolioSection";
 import SVGComponent from "../../ui/SVGComponent";
 
-import type { QuoteProps } from "@/types";
+import type { Content } from "@/types/content";
 import icons from "../../../assets/icons/data.json";
+
+type QuoteProps = Content["main"]["quote"];
 
 const Quote = ({ text, author }: QuoteProps) => {
 	const { t } = useTranslation();

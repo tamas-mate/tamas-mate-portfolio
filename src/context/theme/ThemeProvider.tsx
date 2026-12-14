@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
-import { ThemeContext } from "./theme-context";
+import { type Theme, ThemeContext } from "./theme-context";
 
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import type { ChildrenProvider, Theme } from "@/types";
+import type { ChildrenProvider } from "@/types";
 import { readStorage, writeStorage } from "@/utils/storage";
 
 const STORAGE_KEY = "theme";

@@ -5,7 +5,10 @@ import PortfolioSection from "@/components/ui/PortfolioSection";
 import Skill from "./Skill";
 
 import { useTranslatedList } from "@/hooks/useTranslatedList";
-import type { SkillsProps } from "@/types";
+
+type SkillsProps = {
+	skills: string;
+};
 
 const Skills = ({ skills }: SkillsProps) => {
 	const { t } = useTranslation();

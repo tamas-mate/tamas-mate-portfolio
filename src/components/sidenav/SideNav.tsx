@@ -1,8 +1,12 @@
 import { useTranslation } from "react-i18next";
 import ScrollSpy from "react-scrollspy-navigation";
 
-import type { SideNavProps } from "@/types";
+import type { NavItem } from "@/types/content";
 import { scrollToSection } from "@/utils/scrollToSection";
+
+export type SideNavProps = {
+	navItems: NavItem[];
+};
 
 const SideNav = ({ navItems }: SideNavProps) => {
 	const { t } = useTranslation();

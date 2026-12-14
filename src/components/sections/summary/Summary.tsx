@@ -3,7 +3,9 @@ import { useTranslation } from "react-i18next";
 import Panel from "@/components/ui/Panel";
 import PortfolioSection from "@/components/ui/PortfolioSection";
 
-import type { SummaryProps } from "@/types";
+type SummaryProps = {
+	summary: string;
+};
 
 const Summary = ({ summary }: SummaryProps) => {
 	const { t } = useTranslation();

@@ -5,7 +5,7 @@ import SVGComponent from "../../ui/SVGComponent";
 import TimelineItemDetails from "./TimelineItemDetails";
 
 import icons from "@/assets/icons/data.json";
-import type { TimelineEntry } from "@/types";
+import type { TimelineEntry } from "@/types/content";
 import { cl } from "@/utils/utils";
 
 const TimelineItem = ({ id, icon, title, subTitle, location, date, extra_content: extraContentKey }: TimelineEntry) => {

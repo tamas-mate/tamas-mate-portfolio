@@ -1,7 +1,14 @@
 import PortfolioSection from "@/components/ui/PortfolioSection";
 import TimelineItem from "./TimelineItem";
 
-import type { TimeLineProps } from "@/types";
+import type { TimelineEntry, TimelineSectionId } from "@/types/content";
+
+type TimeLineProps = {
+	sectionId: TimelineSectionId;
+	title: string;
+	iconName: "work" | "education";
+	timelineContent: TimelineEntry[];
+};
 
 const Timeline = ({ sectionId, title, iconName, timelineContent }: TimeLineProps) => {
 	return (

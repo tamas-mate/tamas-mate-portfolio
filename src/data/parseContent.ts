@@ -1,6 +1,6 @@
 import icons from "@/assets/icons/data.json";
 
-import type { Content, IconName, NavItem, OverviewEntry, Project, TimelineEntry } from "@/types";
+import type { Content, IconName, NavItem, OverviewEntry, Project, TimelineEntry } from "@/types/content";
 
 export class InvalidContentError extends Error {
 	constructor() {

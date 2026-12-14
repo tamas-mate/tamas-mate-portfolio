@@ -3,7 +3,11 @@ import { useTranslation } from "react-i18next";
 import OverviewContent from "./OverviewContent";
 
 import PortfolioSection from "@/components/ui/PortfolioSection";
-import type { OverviewProps } from "@/types";
+import type { OverviewEntry } from "@/types/content";
+
+type OverviewProps = {
+	overview: OverviewEntry[];
+};
 
 const Overview = ({ overview }: OverviewProps) => {
 	const { t } = useTranslation();

@@ -2,9 +2,15 @@ import { useTranslation } from "react-i18next";
 
 import SVGComponent from "../../ui/SVGComponent";
 
-import type { HistoryRowProps } from "@/types";
+import type { HistoryItem } from "./historyItems";
+
 import { cl } from "@/utils/utils";
 import icons from "../../../assets/icons/data.json";
+
+type HistoryRowProps = {
+	index: number;
+	item: HistoryItem;
+};
 
 const HistoryRow = ({ index, item }: HistoryRowProps) => {
 	const { t } = useTranslation();

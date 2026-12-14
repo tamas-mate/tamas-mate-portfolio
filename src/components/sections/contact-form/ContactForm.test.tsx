@@ -24,7 +24,7 @@ vi.mock("react-google-recaptcha", () => ({
 	}),
 }));
 
-// Keep the real module (utils.ts imports its Bounce animation), replace only toast.
+// Replace only toast and keep the rest of the real module, so its other exports (Bounce, ToastContainer) still work.
 vi.mock("react-toastify", async (importOriginal) => ({
 	...(await importOriginal<typeof import("react-toastify")>()),
 	toast: { success: vi.fn(), error: vi.fn() },

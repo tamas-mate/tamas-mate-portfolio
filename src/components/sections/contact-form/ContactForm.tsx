@@ -7,9 +7,10 @@ import Panel from "@/components/ui/Panel";
 import PortfolioSection from "@/components/ui/PortfolioSection";
 import FormField from "./FormField";
 
-import { useContactSubmission } from "@/hooks/useContactSubmission";
-import type { ContactFormValues } from "@/types";
-import { cl, collapseTrim, INPUTLIMITS, trimEnds } from "@/utils/utils";
+import { collapseTrim, type ContactFormValues, INPUTLIMITS, trimEnds } from "./contactFormHelpers";
+import { useContactSubmission } from "./useContactSubmission";
+
+import { cl } from "@/utils/utils";
 
 const ContactForm = () => {
 	const recaptcha = useRef<ReCAPTCHA | null>(null);

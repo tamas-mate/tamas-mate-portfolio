@@ -1,8 +1,9 @@
 import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { Project } from "@/types";
-import { resolveImages } from "@/utils/utils";
+import { resolveImages } from "./projectImages";
+
+import type { Project } from "@/types/content";
 
 const ProjectCarousel = lazy(() => import("./ProjectCarousel"));
 

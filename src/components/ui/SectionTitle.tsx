@@ -2,8 +2,14 @@ import SVGComponent from "./SVGComponent";
 
 import icons from "../../assets/icons/data.json";
 
-import type { SectionTitleProps } from "@/types";
 import { cl } from "@/utils/utils";
+
+type SectionTitleProps = {
+	id?: string;
+	title: string;
+	iconName: keyof typeof icons;
+	stroke?: boolean;
+};
 
 const SectionTitle = ({ id, title, iconName, stroke }: SectionTitleProps) => {
 	return (

@@ -3,8 +3,7 @@ import type ReCAPTCHA from "react-google-recaptcha";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
-import type { ContactFormValues } from "@/types";
-import { getFormattedDate } from "@/utils/utils";
+import { type ContactFormValues, getFormattedDate } from "./contactFormHelpers";
 
 /* reCAPTCHA v2 has no "challenge closed" callback:
  if the visitor closes the image challenge, executeAsync() never settles.

@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 import type { FieldError } from "react-hook-form";
 
-import FieldErrorMessage from "./FieldErrorMessage";
-
-import type { FieldErrorMessageProps } from "@/types";
+import FieldErrorMessage, { type FieldErrorMessageProps } from "./FieldErrorMessage";
 
 /** The props every field control needs so its label, error and invalid state stay connected. */
 type FieldControlProps = {

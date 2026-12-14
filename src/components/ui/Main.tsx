@@ -12,7 +12,9 @@ import Timeline from "../sections/timeline/Timeline";
 import MobileMenu from "../sidenav/MobileMenu";
 import SideNav from "../sidenav/SideNav";
 
-import type { MainProps } from "@/types";
+import type { Content } from "@/types/content";
+
+type MainProps = Content["main"];
 
 const Main = ({ navItems, summary, projects, overview, timeline, skills, languages, quote }: MainProps) => {
 	const { t } = useTranslation();

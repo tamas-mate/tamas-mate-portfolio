@@ -9,7 +9,11 @@ import Panel from "@/components/ui/Panel";
 import PortfolioSection from "@/components/ui/PortfolioSection";
 import ProjectItem from "./ProjectItem";
 
-import type { ProjectsProps } from "@/types";
+import type { Project } from "@/types/content";
+
+type ProjectsProps = {
+	projects: Project[];
+};
 
 /** Moves focus to the chosen project after a bullet press. Dragging, swiping and gallery arrows never click a bullet. */
 const focusProjectOnBulletPress = ({ target, currentTarget }: MouseEvent<HTMLElement>) => {

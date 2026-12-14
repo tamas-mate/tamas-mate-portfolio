@@ -5,7 +5,10 @@ import PortfolioSection from "@/components/ui/PortfolioSection";
 import SVGComponent from "../../ui/SVGComponent";
 
 import { useTranslatedList } from "@/hooks/useTranslatedList";
-import type { LanguagesProps } from "@/types";
+
+type LanguagesProps = {
+	languages: string;
+};
 
 const Languages = ({ languages }: LanguagesProps) => {
 	const { t } = useTranslation();

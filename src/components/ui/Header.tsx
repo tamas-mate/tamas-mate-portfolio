@@ -7,12 +7,14 @@ import SVGComponent from "./SVGComponent";
 
 import { useMobileMenu } from "@/context/menu/mobile-menu-context";
 import { useTheme } from "@/context/theme/theme-context";
-import type { HeaderProps } from "@/types";
+import type { Content } from "@/types/content";
 import icons from "../../assets/icons/data.json";
 import profileBackgroundCoffee from "../../assets/images/bgcoffee.avif";
 import profileBackgroundDark from "../../assets/images/bgdark.avif";
 import profileBackgroundLight from "../../assets/images/bglight.avif";
 import profilePicture from "../../assets/images/profile.avif";
+
+type HeaderProps = Content["header"];
 
 const rndNr = Math.floor(Math.random() * 2);
 

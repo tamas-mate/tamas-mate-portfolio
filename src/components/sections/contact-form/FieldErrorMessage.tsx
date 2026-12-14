@@ -1,6 +1,13 @@
-import { INPUTLIMITS } from "@/utils/utils";
+import type { FieldError } from "react-hook-form";
 
-import type { FieldErrorMessageProps } from "@/types";
+import { INPUTLIMITS } from "./contactFormHelpers";
+
+export type FieldErrorMessageProps = {
+	id: string;
+	field: keyof typeof INPUTLIMITS;
+	error?: FieldError;
+	t: (key: string, option?: { value: number }) => string;
+};
 
 const FieldErrorMessage = ({ id, field, error, t }: FieldErrorMessageProps) => {
 	if (!error?.message) return null;

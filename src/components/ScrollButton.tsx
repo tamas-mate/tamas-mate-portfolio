@@ -5,7 +5,9 @@ import SVGComponent from "./ui/SVGComponent";
 
 import { cl } from "@/utils/utils";
 
-import type { ScrollButtonProps } from "@/types";
+type ScrollButtonProps = {
+	onClick: () => void;
+};
 
 const SHOW_AFTER_PX = 300;
 
