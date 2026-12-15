@@ -164,7 +164,8 @@
 		"carousel": "carusel",
 		"slide": "diapozitiv",
 		"projects": {
-			"go_to": "Mergi la proiectul {{index}}",
+			"previous": "Proiectul anterior",
+			"next": "Proiectul următor",
 			"slide_label": "Proiectul {{index}} din {{slidesLength}}"
 		},
 		"gallery": {

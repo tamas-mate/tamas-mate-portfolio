@@ -164,7 +164,8 @@
 		"carousel": "carousel",
 		"slide": "slide",
 		"projects": {
-			"go_to": "Go to project {{index}}",
+			"previous": "Previous project",
+			"next": "Next project",
 			"slide_label": "Project {{index}} of {{slidesLength}}"
 		},
 		"gallery": {

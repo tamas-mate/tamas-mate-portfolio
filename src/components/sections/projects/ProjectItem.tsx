@@ -25,7 +25,7 @@ const ProjectItem = ({ title, description, images, technologies, status }: Proje
 			<p className="text-pretty">{t(description)}</p>
 			<ul className="flex flex-wrap gap-4">
 				{technologies.map((tech) => (
-					<li key={tech} className="rounded-full bg-accent px-3 py-1 text-black">
+					<li key={tech} className="rounded-full bg-accent-strong px-3 py-1 text-on-accent">
 						{tech}
 					</li>
 				))}

@@ -5,7 +5,7 @@ import translationEN from "@/locales/src/i18n/en.json";
 import translationHU from "@/locales/src/i18n/hu.json";
 import translationRO from "@/locales/src/i18n/ro.json";
 
-import { readStorage, writeStorage } from "@/utils/storage";
+import { writeStorage } from "@/utils/storage";
 
 export const SUPPORTED_LANGUAGES = ["en", "hu", "ro"] as const;
 
@@ -13,10 +13,11 @@ type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 const STORAGE_KEY = "i18nextLng";
 
-const isSupportedLanguage = (value: string | null): value is SupportedLanguage =>
+const isSupportedLanguage = (value: string): value is SupportedLanguage =>
 	SUPPORTED_LANGUAGES.some((language) => language === value);
 
-const storedLanguage = readStorage(STORAGE_KEY);
+// index.html has already chosen the language (saved choice, browser preference, English) and set it on <html>.
+const startupLanguage = document.documentElement.lang;
 
 const syncWithLanguage = (language: string) => {
 	document.documentElement.lang = language;
@@ -28,7 +29,7 @@ void i18n
 	.use(initReactI18next)
 	.init({
 		debug: import.meta.env.MODE === "development",
-		lng: isSupportedLanguage(storedLanguage) ? storedLanguage : "en",
+		lng: isSupportedLanguage(startupLanguage) ? startupLanguage : "en",
 		supportedLngs: SUPPORTED_LANGUAGES,
 		fallbackLng: "en",
 		interpolation: {

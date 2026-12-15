@@ -117,17 +117,17 @@
 					ro: "Se încarcă portofoliul…",
 				};
 
-				let language = "en";
+				let savedLanguage = null;
 
 				try {
-					const userLocale = localStorage.getItem("i18nextLng");
-
-					if (Object.hasOwn(messages, userLocale)) {
-						language = userLocale;
-					}
-				} catch (error) {
-					console.error(error);
+					savedLanguage = localStorage.getItem("i18nextLng");
+				} catch {
+					// Site data is blocked: fall back to the browser's languages.
 				}
+
+				// "hu-HU" -> "hu". The first supported language wins: saved choice, browser preference, English.
+				const browserLanguages = navigator.languages.map((tag) => tag.split("-")[0]);
+				const language = [savedLanguage, ...browserLanguages].find((code) => Object.hasOwn(messages, code)) ?? "en";
 
 				document.documentElement.lang = language;
 
