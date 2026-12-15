@@ -29,11 +29,6 @@
 }
 
 @layer base {
-	:root {
-		--swiper-pagination-bullet-size: 12px;
-		--swiper-pagination-bullet-inactive-color: var(--color-gray);
-	}
-
 	html.dark {
 		--color-primary: #121212;
 		--color-text-primary: #ffffff;
@@ -69,12 +64,6 @@
 	/* While the mobile menu dialog is open, the page behind it must not scroll. */
 	html:has(dialog:modal) {
 		overflow: hidden;
-	}
-
-	@media (max-width: 1280px) {
-		:root {
-			--swiper-pagination-bullet-size: 16px;
-		}
 	}
 }
 
@@ -127,10 +116,9 @@
 		--swiper-theme-color: var(--color-accent);
 	}
 
-	/* Swiper's arrows and bullets are empty divs and spans, so a fast double-click selects the nearest text (the project title). */
+	/* Swiper's arrows are empty divs, so a fast double-click selects the nearest text (the project title). */
 	.swiper-button-prev,
-	.swiper-button-next,
-	.swiper-pagination-bullet {
+	.swiper-button-next {
 		@apply select-none;
 	}
 
@@ -138,11 +126,6 @@
 	.Toastify {
 		--toastify-icon-color-success: var(--color-accent);
 		--toastify-color-progress-success: var(--color-accent);
-	}
-
-	/* Room for the outer slider's pagination bullets, scoped so the nested gallery is not affected. */
-	.project-slider > .swiper-wrapper {
-		margin-bottom: 2.5rem;
 	}
 
 	/*
